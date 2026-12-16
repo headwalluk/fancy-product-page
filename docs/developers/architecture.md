@@ -31,7 +31,7 @@ All in `includes/class-plugin.php`:
 
 The shortcode is registered even without WooCommerce, when it outputs nothing; an unregistered tag would show as text on the page.
 
-`Plugin` creates the other objects on first use: `get_product_meta_box()` and `get_admin_hooks()`. They hold callbacks and register nothing themselves.
+`Plugin` creates the other objects on first use: `get_product_meta_box()`, `get_admin_hooks()` and `get_abilities()`. They hold callbacks and register nothing themselves.
 
 The one exception is `Github_Updater`, which registers the plugin-update hooks in its constructor, because the same file is shared between plugins.
 
@@ -42,12 +42,14 @@ fancy-product-page.php            header, constants, requires, updater, run
 constants.php                     plugin name, meta keys, field and nonce names, style handle,
                                   shortcode tag, updater repo
 functions.php                     global, theme-facing: has_fancy_product_page()
-functions-private.php             get_fancy_product_page_id(), get_fancy_page_post_types(),
+functions-private.php             get_fancy_product_page_id(), get_fancy_page_problem(), get_fancy_page_post_types(),
+                                  save_fancy_product_page_id(), save_fancy_page_product_schema_choice(),
                                   is_fancy_page_product_schema_suppressed(), is_product_purchasable(),
                                   verify_meta_box_nonce(), log_error()
 includes/class-plugin.php         Plugin: hooks, permalinks, redirect, structured data, SKU add-to-cart
 includes/class-product-meta-box.php  Product_Meta_Box: render, save, save checks
 includes/class-admin-hooks.php    Admin_Hooks: the meta box stylesheet
+includes/class-abilities.php      Abilities: the four abilities for AI agents
 includes/form-helpers.php         is_woocommerce_available(), get_select_list_html(), get_checkbox_html()
 includes/shortcode-add-to-cart-button.php  [add_to_cart_btn]
 includes/class-github-updater.php Github_Updater, copied from Quick 2FA
@@ -79,6 +81,8 @@ Two post-meta keys are stored on a `product` post.
 ## Request flows
 
 **Admin — choosing a page:** `Product_Meta_Box` renders a meta box on the `product` editor. `views/product-meta-box.php` renders a `<select>` (via `get_select_list_html()`, with the `wc-enhanced-select` class, which WooCommerce's product editor script turns into a SelectWoo) listing the published pages/posts of the eligible types (plus the current choice, whatever its status, so that saving the product doesn't clear it), and the structured-data checkbox. On save, `verify_meta_box_nonce()` checks the nonce, and `Product_Meta_Box` checks the post type, the user's `edit_post` capability, and that it isn't an autosave or revision; the chosen ID is then written to the meta key, or the meta is deleted when "Standard WooCommerce product page" (0) is selected.
+
+**AI agents:** on WordPress 6.9 and later, `Abilities` registers four [abilities](abilities.md). They store links through the same functions as the meta box, and judge them with `get_fancy_page_problem()`, which the front end also uses. Unlike the meta box, they refuse a page that couldn't work.
 
 **Front end — links:** the `post_type_link` filter rewrites every product permalink to its fancy page, so the whole site links to the page. Only a published fancy page counts: if the page is moved to draft, made private or trashed, the product's links and its own URL go back to the standard product page.
 

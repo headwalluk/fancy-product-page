@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-16
+
+### Added
+
+- **AI agents can link products to pages**, through the WordPress Abilities API (WordPress 6.9 or later). Four abilities list links and say why any aren't working, link a product, unlink it, and report the configuration. They need `edit_products` and permission to edit the product. See `docs/ai-agents.md`.
+- `fancy_product_page_abilities_capability` filter, to change the capability the abilities need or switch them off.
+
 ## [1.6.0] - 2026-12-16
 
 ### Fixed

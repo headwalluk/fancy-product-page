@@ -2,7 +2,7 @@
 
 WordPress / WooCommerce hooks this plugin consumes, and the filters it provides for customisation. Callbacks are registered in `Plugin::run()` and `Plugin::boot()` (`includes/class-plugin.php`), the updater's in its constructor; see [architecture](architecture.md#where-hooks-are-registered).
 
-The filters, the `has_fancy_product_page()` helper, the `[add_to_cart_btn]` shortcode and the `?add-to-cart=<SKU>` URL form are public contracts: renaming or removing any of them breaks sites that use them.
+The filters, the `has_fancy_product_page()` helper, the `[add_to_cart_btn]` shortcode, the `?add-to-cart=<SKU>` URL form and the [abilities](abilities.md) are public contracts: renaming or removing any of them breaks sites that use them.
 
 ## Hooks consumed
 
@@ -10,7 +10,7 @@ The filters, the `has_fancy_product_page()` helper, the `[add_to_cart_btn]` shor
 | --- | --- | --- | --- |
 | `init` | action | `Plugin::load_textdomain()` | Load translations from the bundled `languages/` directory. |
 | `before_woocommerce_init` | action | `Plugin::declare_woocommerce_compatibility()` | Declare HPOS and Checkout block compatibility. |
-| `plugins_loaded` | action | `Plugin::boot()` | If WooCommerce is active, register the hooks from `post_type_link` to `admin_enqueue_scripts` below; otherwise only the notice. |
+| `plugins_loaded` | action | `Plugin::boot()` | If WooCommerce is active, register the hooks from `post_type_link` to `wp_abilities_api_init` below; otherwise only the notice. |
 | `admin_notices` | action | `Plugin::render_woocommerce_missing_notice()` | Say that WooCommerce is missing. Registered only when it is. |
 | `post_type_link` | filter | `Plugin::override_product_permalink()` | Rewrite a product's permalink to its fancy page. |
 | `template_redirect` | action | `Plugin::maybe_redirect_to_fancy_page()` | 301-redirect the product's own URL to its fancy page, except for a preview. |
@@ -20,6 +20,8 @@ The filters, the `has_fancy_product_page()` helper, the `[add_to_cart_btn]` shor
 | `add_meta_boxes_product` | action | `Product_Meta_Box::register_meta_box()` | Register the "Fancy Product Page" meta box. |
 | `save_post_product` | action | `Product_Meta_Box::save()` | Save (or delete) the chosen page ID and the structured-data opt-out. |
 | `admin_enqueue_scripts` | action | `Admin_Hooks::admin_enqueue_scripts()` | Enqueue `assets/css/product-meta-box.css` on the product add, edit and list screens. |
+| `wp_abilities_api_categories_init` | action | `Abilities::register_category()` | Register the ability category. WordPress 6.9+. |
+| `wp_abilities_api_init` | action | `Abilities::register_abilities()` | Register the [abilities](abilities.md). WordPress 6.9+. |
 | `add_shortcode( 'add_to_cart_btn' )` | shortcode | `do_shortcode_add_to_cart_btn()` | The add-to-cart button, registered with or without WooCommerce (see [the shortcode reference](../shortcode.md)). |
 
 `Github_Updater` is loaded on admin, cron and WP-CLI requests only:
@@ -51,6 +53,18 @@ add_filter( 'fancy_product_page_post_types', function ( $post_types ) {
     $post_types[] = 'landing';
     return $post_types;
 } );
+```
+
+### `fancy_product_page_abilities_capability`
+
+The capability a user needs to run the [abilities](abilities.md). They must also be able to edit the product concerned. Return `do_not_allow` to switch the abilities off.
+
+- **Default:** `'edit_products'`
+- **Parameter:** `string $capability`
+- **Return:** `string`. Anything else falls back to the default
+
+```php
+add_filter( 'fancy_product_page_abilities_capability', fn() => 'manage_options' );
 ```
 
 ### `fancy_product_page_updater_enabled`

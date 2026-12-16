@@ -61,18 +61,10 @@ class Product_Meta_Box {
 		if ( verify_meta_box_nonce() && $this->is_editable_product_save( $post_id, $post ) ) {
 			$page_id = isset( $_POST[ META_FANCY_PRODUCT_PAGE_ID ] ) && is_numeric( $_POST[ META_FANCY_PRODUCT_PAGE_ID ] ) ? (int) $_POST[ META_FANCY_PRODUCT_PAGE_ID ] : 0;
 
-			if ( $page_id > 0 ) {
-				update_post_meta( (int) $post_id, META_FANCY_PRODUCT_PAGE_ID, $page_id );
-			} else {
-				delete_post_meta( (int) $post_id, META_FANCY_PRODUCT_PAGE_ID );
-			}
+			save_fancy_product_page_id( (int) $post_id, $page_id );
 
-			// An unticked checkbox posts nothing, so the meta records suppression only when the field is absent.
-			if ( array_key_exists( FIELD_WRITE_FANCY_PAGE_PRODUCT_SCHEMA, $_POST ) ) {
-				delete_post_meta( (int) $post_id, META_SUPPRESS_FANCY_PAGE_PRODUCT_SCHEMA );
-			} else {
-				update_post_meta( (int) $post_id, META_SUPPRESS_FANCY_PAGE_PRODUCT_SCHEMA, 'yes' );
-			}
+			// An unticked checkbox posts nothing.
+			save_fancy_page_product_schema_choice( (int) $post_id, array_key_exists( FIELD_WRITE_FANCY_PAGE_PRODUCT_SCHEMA, $_POST ) );
 		}
 	}
 

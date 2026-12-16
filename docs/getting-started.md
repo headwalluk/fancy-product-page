@@ -7,10 +7,11 @@
 - Writes WooCommerce's product structured data (schema.org) to the page
 - Accepts a SKU in add-to-cart links: `?add-to-cart=<SKU>`
 - Adds the [`[add_to_cart_btn]` shortcode](shortcode.md), a buy button with the price
+- Lets [AI agents](ai-agents.md) link products to pages, on WordPress 6.9 or later
 
 ## Requirements
 
-- WordPress 6.2 or later
+- WordPress 6.2 or later (6.9 for AI agents)
 - PHP 8.2 or later
 - WooCommerce 6.0 or later, active. Without it the plugin shows administrators a notice, and its product features are off
 

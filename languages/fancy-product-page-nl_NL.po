@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-16T13:44:15+00:00\n"
+"PO-Revision-Date: 2026-12-16T14:03:23+00:00\n"
 "POT-Creation-Date: 2026-06-10T10:30:56+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Fancy Product Page 1.1.0\n"
@@ -39,8 +39,162 @@ msgstr "Paul Faulkner"
 msgid "https://headwall-hosting.com/a-web-guys-blog/"
 msgstr "https://headwall-hosting.com/a-web-guys-blog/"
 
+#: includes/class-abilities.php:34
+msgid "Use an ordinary page or post as a WooCommerce product's front end."
+msgstr "Gebruik een gewone pagina of een bericht als frontend voor een WooCommerce-product."
+
+#: includes/class-abilities.php:48
+msgid "The WooCommerce product ID. For a variable product, the parent product."
+msgstr "De WooCommerce-product-ID. Bij een variabel product: het bovenliggende product."
+
+#: includes/class-abilities.php:53
+msgid "Check the change and return the result without saving it."
+msgstr "Controleer de wijziging en geef het resultaat weer zonder het op te slaan."
+
+#: includes/class-abilities.php:58
+msgid "Get the fancy product page configuration"
+msgstr "Bekijk de stijlvolle configuratie van de productpagina"
+
+#: includes/class-abilities.php:59
+msgid "Returns which post types can be used as a product's page, and the add-to-cart shortcode and link parameter to use on it. The post types are set in code, with a filter, and can't be changed here."
+msgstr "Geeft weer welke berichttypen kunnen worden gebruikt als productpagina, en de shortcode en linkparameter voor ‘Toevoegen aan winkelwagen’ die daarop moeten worden gebruikt. De berichttypen zijn in de code vastgelegd, met behulp van een filter, en kunnen hier niet worden gewijzigd."
+
+#: includes/class-abilities.php:68
+msgid "List products with a fancy page"
+msgstr "Producten weergeven op een stijlvolle pagina"
+
+#: includes/class-abilities.php:69
+msgid "Lists the products linked to a page or post, whether each link is working, and why not. Only products the current user can edit are listed. A product with no link is not listed."
+msgstr "Geeft een overzicht van de producten die aan een pagina of bericht zijn gekoppeld, of elke link werkt en, zo niet, waarom niet. Alleen producten die de huidige gebruiker kan bewerken, worden weergegeven. Een product zonder link wordt niet weergegeven."
+
+#: includes/class-abilities.php:77
+msgid "Only products linked to this page or post."
+msgstr "Alleen producten waarnaar op deze pagina of in dit bericht wordt verwezen."
+
+#: includes/class-abilities.php:82
+msgid "Only links that are not working."
+msgstr "Alleen links die niet werken."
+
+#: includes/class-abilities.php:104
+msgid "How many links matched, before limit and offset."
+msgstr "Hoeveel links kwamen overeen, vóór de limiet en de verschuiving?"
+
+#: includes/class-abilities.php:119
+msgid "Link a product to a fancy page"
+msgstr "Een product koppelen aan een mooie pagina"
+
+#: includes/class-abilities.php:120
+msgid "Makes a published page or post the front end of a product, replacing any existing link. It takes effect on the live site at once: links to the product go to the page, and the product's own URL redirects there permanently (301), which browsers may remember after the link is removed. Try it with dry_run first. Publish the page first; a draft is refused."
+msgstr "Maakt van een gepubliceerde pagina of een bericht de front-end van een product, waarbij eventuele bestaande links worden vervangen. Dit wordt onmiddellijk van kracht op de live-site: links naar het product leiden naar de pagina en de eigen URL van het product wordt daar permanent (301) naar doorgestuurd, wat browsers mogelijk onthouden nadat de link is verwijderd. Probeer het eerst met dry_run. Publiceer de pagina eerst; een concept wordt geweigerd."
+
+#: includes/class-abilities.php:128
+msgid "The published page or post to use. Its post type must be one of those from fancy-product-page/get-configuration."
+msgstr "De gepubliceerde pagina of het bericht dat moet worden gebruikt. Het berichttype moet een van de typen zijn die zijn opgenomen in fancy-product-page/get-configuration."
+
+#. translators: 1: the value false, 2: the value true
+#: includes/class-abilities.php:134
+#, php-format
+msgid "Whether to write the product's schema.org data to the page. Use %1$s only when something else on the page, such as an SEO plugin, already writes it. If this field is omitted, the product keeps its current setting. The setting for a new product is %2$s."
+msgstr "Of de schema.org-gegevens van het product naar de pagina moeten worden geschreven. Gebruik %1$s alleen als iets anders op de pagina, zoals een SEO-plug-in, deze gegevens al schrijft. Als dit veld wordt weggelaten, behoudt het product de huidige instelling. De instelling voor een nieuw product is %2$s."
+
+#: includes/class-abilities.php:151
+msgid "Unlink a product from its fancy page"
+msgstr "Een product loskoppelen van de bijbehorende productpagina"
+
+#: includes/class-abilities.php:152
+msgid "Returns a product to its standard WooCommerce page, at once, on the live site. The page itself is not changed or deleted. The product's structured data choice is kept for the next time it is linked."
+msgstr "Brengt een product onmiddellijk terug naar de standaard WooCommerce-pagina op de live-site. De pagina zelf wordt niet gewijzigd of verwijderd. De keuze voor gestructureerde gegevens van het product blijft behouden voor de volgende keer dat ernaar wordt gelinkt."
+
 #. translators: %s is the plugin name
-#: includes/class-plugin.php:153
+#: includes/class-abilities.php:192
+#, php-format
+msgid "You are not allowed to use %s."
+msgstr "Je mag %s niet gebruiken."
+
+#: includes/class-abilities.php:198
+msgid "You are not allowed to edit this product."
+msgstr "Je mag dit product niet bewerken."
+
+#. translators: %d is the maximum number of links one query may cover
+#: includes/class-abilities.php:247
+#, php-format
+msgid "More than %d products are linked. Narrow the query with product_id or page_id."
+msgstr "Er zijn meer dan %d producten gekoppeld. Beperk de zoekopdracht met product_id of page_id."
+
+#: includes/class-abilities.php:353
+msgid "The link could not be saved."
+msgstr "De link kon niet worden opgeslagen."
+
+#: includes/class-abilities.php:381
+msgid "There is no product with this ID. For a variation, use its parent product."
+msgstr "Er is geen product met deze ID. Gebruik voor een variant het bovenliggende product."
+
+#: includes/class-abilities.php:383
+msgid "This product is in the bin. Restore it first."
+msgstr "Dit product zit in de prullenbak. Herstel het eerst."
+
+#: includes/class-abilities.php:406
+msgid "There is no page or post with this ID."
+msgstr "Er is geen pagina of bericht met deze ID."
+
+#. translators: %s is a comma-separated list of post type names, such as page, post
+#: includes/class-abilities.php:409
+#, php-format
+msgid "This content can't be used as a fancy page. The allowed post types are: %s."
+msgstr "Deze inhoud kan niet worden gebruikt als een 'fancy page'. De toegestane berichttypen zijn: %s."
+
+#: includes/class-abilities.php:412
+msgid "This page isn't published, so visitors couldn't see it. Publish it first."
+msgstr "Deze pagina is nog niet gepubliceerd, dus bezoekers kunnen hem niet zien. Publiceer hem eerst."
+
+#: includes/class-abilities.php:413
+msgid "Choose a different page. This one is the product itself, or another product that already has its own fancy page."
+msgstr "Kies een andere pagina. Deze pagina gaat over het product zelf, of over een ander product dat al een eigen fraaie pagina heeft."
+
+#: includes/class-abilities.php:533
+msgid "Post types that can be used as a product's page."
+msgstr "Berichttypen die als productpagina kunnen worden gebruikt."
+
+#. translators: 1: attribute name for the product ID, 2: attribute name for the SKU, 3: attribute name for the quantity
+#: includes/class-abilities.php:539
+#, php-format
+msgid "Shortcode for an add-to-cart button with the price. Its attributes are named %1$s, %2$s and %3$s. Identify the product with %1$s or %2$s. For a variable product, add one button for each variation."
+msgstr "Shortcode voor een knop ‘Toevoegen aan winkelwagen’ met de prijs. De attributen heten %1$s, %2$s en %3$s. Geef het product aan met %1$s of %2$s. Voeg voor een variabel product één knop toe voor elke variant."
+
+#: includes/class-abilities.php:547
+msgid "Whether a link such as ?add-to-cart=SKU works, as well as a product ID. A SKU that is only digits is read as a product ID."
+msgstr "Of een link zoals ?add-to-cart=SKU werkt, net als een product-ID. Een SKU die alleen uit cijfers bestaat, wordt geïnterpreteerd als een product-ID."
+
+#: includes/class-abilities.php:573
+msgid "Whether the product is using the page. When false, it uses its standard page."
+msgstr "Of het product de pagina gebruikt. Als deze waarde ‘false’ is, wordt de standaardpagina gebruikt."
+
+#: includes/class-abilities.php:578
+msgid "Why the link is not working, or null."
+msgstr "Waarom werkt de link niet, of is deze ongeldig?"
+
+#: includes/class-abilities.php:586
+msgid "page_shared: other products use the page, and only the newest published one that writes structured data supplies it. product_password_protected: the page is public, and the product's structured data is withheld."
+msgstr "page_shared: andere producten maken gebruik van de pagina, en alleen het meest recent gepubliceerde product dat gestructureerde gegevens opneemt, levert deze gegevens aan. product_password_protected: de pagina is openbaar, maar de gestructureerde gegevens van het product worden niet weergegeven."
+
+#: includes/class-abilities.php:591
+msgid "Other products linked to the same page."
+msgstr "Andere producten die aan dezelfde pagina zijn gekoppeld."
+
+#: includes/class-abilities.php:595
+msgid "Whether the product is set to write its schema.org data to the page."
+msgstr "Of het product is ingesteld om zijn schema.org-gegevens naar de pagina te schrijven."
+
+#: includes/class-abilities.php:614
+msgid "Whether anything changed, or would have in a dry run."
+msgstr "Of er iets is veranderd, of dat er iets zou zijn veranderd tijdens een proefdraai."
+
+#: includes/class-abilities.php:619
+msgid "What the product was set to before. Keep it to undo the change: products have no revisions."
+msgstr "De instelling die eerder voor het product was ingesteld. Laat deze instelling staan om de wijziging ongedaan te maken: producten hebben geen revisies."
+
+#. translators: %s is the plugin name
+#: includes/class-plugin.php:179
 #, php-format
 msgid "%s needs WooCommerce. Install and activate WooCommerce to use it."
 msgstr "%s vereist WooCommerce. Installeer en activeer WooCommerce om de plug-in te kunnen gebruiken."

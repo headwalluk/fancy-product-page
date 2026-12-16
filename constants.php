@@ -89,6 +89,41 @@ const CONVERT_ADD_TO_CART_SKU_TO_ID = true;
 const REDIRECT_HTTP_CODE = 301;
 
 /**
+ * Abilities API: category, ability names, capability and bounds.
+ *
+ * Names and input and output fields are public contracts; see docs/developers/abilities.md.
+ *
+ * @since 1.7.0
+ */
+const ABILITY_CATEGORY             = 'fancy-product-page';
+const ABILITY_GET_CONFIGURATION    = 'fancy-product-page/get-configuration';
+const ABILITY_LIST_LINKS           = 'fancy-product-page/list-links';
+const ABILITY_LINK_PRODUCT         = 'fancy-product-page/link-product';
+const ABILITY_UNLINK_PRODUCT       = 'fancy-product-page/unlink-product';
+const ABILITIES_DEFAULT_CAPABILITY = 'edit_products';
+const ABILITIES_LIST_LIMIT_DEFAULT = 50;
+const ABILITIES_LIST_LIMIT_MAX     = 200;
+const ABILITIES_LIST_SCAN_MAX      = 1000;
+
+/**
+ * Why a page can't act as a fancy page, as get_fancy_page_problem() and the abilities name it.
+ *
+ * @since 1.7.0
+ */
+const PAGE_PROBLEM_MISSING          = 'page_missing';
+const PAGE_PROBLEM_TYPE_NOT_ALLOWED = 'page_type_not_allowed';
+const PAGE_PROBLEM_NOT_PUBLISHED    = 'page_not_published';
+const PAGE_PROBLEM_IS_LINKED        = 'page_is_linked_product';
+
+/**
+ * Things worth knowing about a link that works, as the abilities name them.
+ *
+ * @since 1.7.0
+ */
+const LINK_WARNING_PAGE_SHARED       = 'page_shared';
+const LINK_WARNING_PRODUCT_PROTECTED = 'product_password_protected';
+
+/**
  * GitHub updater: the repository checked for releases, and the filter passed to
  * Github_Updater. Other hooks are named literally at each call, so phpcs can
  * check their prefix.

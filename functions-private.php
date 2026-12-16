@@ -41,17 +41,74 @@ function get_fancy_product_page_id( int $product_id = 0 ): int {
 		// Not a product.
 	} elseif ( $fancy_product_page_id <= 0 ) {
 		// No fancy page mapped.
-	} elseif ( ! in_array( get_post_type( $fancy_product_page_id ), get_fancy_page_post_types(), true ) ) {
-		// Mapped post is not an eligible fancy-page type.
-	} elseif ( 'publish' !== get_post_status( $fancy_product_page_id ) ) {
-		// A draft, private or trashed page would send visitors to a page they can't see.
-	} elseif ( POST_TYPE_PRODUCT === get_post_type( $fancy_product_page_id ) && (int) get_post_meta( $fancy_product_page_id, META_FANCY_PRODUCT_PAGE_ID, true ) > 0 ) {
-		// The filter can allow products as fancy pages; one with its own mapping could lead back here in a loop.
+	} elseif ( '' !== get_fancy_page_problem( $fancy_product_page_id ) ) {
+		// The mapped post can't act as a fancy page.
 	} else {
 		$post_id = $fancy_product_page_id;
 	}
 
 	return $post_id;
+}
+
+/**
+ * Find why a post can't act as a fancy page.
+ *
+ * @since 1.7.0
+ *
+ * @param int $page_id Post ID.
+ * @return string One of the PAGE_PROBLEM_* constants, or '' when it can.
+ */
+function get_fancy_page_problem( int $page_id ): string {
+	$post_type = $page_id > 0 ? get_post_type( $page_id ) : false;
+	$problem   = '';
+
+	if ( false === $post_type ) {
+		$problem = PAGE_PROBLEM_MISSING;
+	} elseif ( ! in_array( $post_type, get_fancy_page_post_types(), true ) ) {
+		$problem = PAGE_PROBLEM_TYPE_NOT_ALLOWED;
+	} elseif ( 'publish' !== get_post_status( $page_id ) ) {
+		// A draft, private or trashed page would send visitors to a page they can't see.
+		$problem = PAGE_PROBLEM_NOT_PUBLISHED;
+	} elseif ( POST_TYPE_PRODUCT === $post_type && (int) get_post_meta( $page_id, META_FANCY_PRODUCT_PAGE_ID, true ) > 0 ) {
+		// The filter can allow products as fancy pages; one with its own mapping could lead back here in a loop.
+		$problem = PAGE_PROBLEM_IS_LINKED;
+	} else {
+		// The post can act as a fancy page.
+	}
+
+	return $problem;
+}
+
+/**
+ * Store a product's choice of fancy page, or remove it.
+ *
+ * @since 1.7.0
+ *
+ * @param int $product_id WooCommerce product ID.
+ * @param int $page_id    Page or post ID, or 0 for the standard product page.
+ */
+function save_fancy_product_page_id( int $product_id, int $page_id ): void {
+	if ( $page_id > 0 ) {
+		update_post_meta( $product_id, META_FANCY_PRODUCT_PAGE_ID, $page_id );
+	} else {
+		delete_post_meta( $product_id, META_FANCY_PRODUCT_PAGE_ID );
+	}
+}
+
+/**
+ * Store whether a product's structured data is written to its fancy page.
+ *
+ * @since 1.7.0
+ *
+ * @param int  $product_id WooCommerce product ID.
+ * @param bool $is_written Whether to write it.
+ */
+function save_fancy_page_product_schema_choice( int $product_id, bool $is_written ): void {
+	if ( $is_written ) {
+		delete_post_meta( $product_id, META_SUPPRESS_FANCY_PAGE_PRODUCT_SCHEMA );
+	} else {
+		update_post_meta( $product_id, META_SUPPRESS_FANCY_PAGE_PRODUCT_SCHEMA, 'yes' );
+	}
 }
 
 /**

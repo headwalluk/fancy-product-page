@@ -54,6 +54,14 @@ class Plugin {
 	private ?Product_Meta_Box $product_meta_box = null;
 
 	/**
+	 * Abilities API registration and callbacks; created on first use by get_abilities().
+	 *
+	 * @since 1.7.0
+	 * @var ?Abilities
+	 */
+	private ?Abilities $abilities = null;
+
+	/**
 	 * Get single instance of the class.
 	 *
 	 * @since 1.5.0
@@ -96,6 +104,20 @@ class Plugin {
 	}
 
 	/**
+	 * Get the Abilities API handler, creating it on first use.
+	 *
+	 * @since 1.7.0
+	 * @return Abilities
+	 */
+	public function get_abilities(): Abilities {
+		if ( null === $this->abilities ) {
+			$this->abilities = new Abilities();
+		}
+
+		return $this->abilities;
+	}
+
+	/**
 	 * Register the hooks that don't need WooCommerce, and boot the rest on plugins_loaded.
 	 *
 	 * @since 1.0.0
@@ -135,6 +157,10 @@ class Plugin {
 			add_action( 'add_meta_boxes_' . POST_TYPE_PRODUCT, array( $this->get_product_meta_box(), 'register_meta_box' ) );
 			add_action( 'save_post_' . POST_TYPE_PRODUCT, array( $this->get_product_meta_box(), 'save' ), 10, 2 );
 			add_action( 'admin_enqueue_scripts', array( $this->get_admin_hooks(), 'admin_enqueue_scripts' ) );
+
+			// Abilities API, for AI agents. WordPress fires these from 6.9.
+			add_action( 'wp_abilities_api_categories_init', array( $this->get_abilities(), 'register_category' ) );
+			add_action( 'wp_abilities_api_init', array( $this->get_abilities(), 'register_abilities' ) );
 		}
 	}
 

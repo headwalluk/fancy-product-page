@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-16T13:44:15+00:00\n"
+"PO-Revision-Date: 2026-12-16T14:03:13+00:00\n"
 "POT-Creation-Date: 2026-06-10T10:30:56+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Fancy Product Page 1.1.0\n"
@@ -39,8 +39,162 @@ msgstr "Paul Faulkner"
 msgid "https://headwall-hosting.com/a-web-guys-blog/"
 msgstr "https://headwall-hosting.com/a-web-guys-blog/"
 
+#: includes/class-abilities.php:34
+msgid "Use an ordinary page or post as a WooCommerce product's front end."
+msgstr "Χρησιμοποιήστε μια απλή σελίδα ή ανάρτηση ως διεπαφή χρήστη ενός προϊόντος του WooCommerce."
+
+#: includes/class-abilities.php:48
+msgid "The WooCommerce product ID. For a variable product, the parent product."
+msgstr "Ο κωδικός προϊόντος του WooCommerce. Για ένα μεταβλητό προϊόν, το γονικό προϊόν."
+
+#: includes/class-abilities.php:53
+msgid "Check the change and return the result without saving it."
+msgstr "Ελέγξτε την αλλαγή και επιστρέψτε το αποτέλεσμα χωρίς να το αποθηκεύσετε."
+
+#: includes/class-abilities.php:58
+msgid "Get the fancy product page configuration"
+msgstr "Δείτε τη φανταχτερή διαμόρφωση της σελίδας προϊόντος"
+
+#: includes/class-abilities.php:59
+msgid "Returns which post types can be used as a product's page, and the add-to-cart shortcode and link parameter to use on it. The post types are set in code, with a filter, and can't be changed here."
+msgstr "Επιστρέφει τους τύπους αναρτήσεων που μπορούν να χρησιμοποιηθούν ως σελίδα προϊόντος, καθώς και τον σύντομο κώδικα «Προσθήκη στο καλάθι» και την παράμετρο συνδέσμου που πρέπει να χρησιμοποιηθούν σε αυτήν. Οι τύποι αναρτήσεων ορίζονται στον κώδικα, μέσω ενός φίλτρου, και δεν μπορούν να τροποποιηθούν εδώ."
+
+#: includes/class-abilities.php:68
+msgid "List products with a fancy page"
+msgstr "Προβολή προϊόντων σε μια κομψή σελίδα"
+
+#: includes/class-abilities.php:69
+msgid "Lists the products linked to a page or post, whether each link is working, and why not. Only products the current user can edit are listed. A product with no link is not listed."
+msgstr "Παρουσιάζει τα προϊόντα που συνδέονται με μια σελίδα ή μια ανάρτηση, αν κάθε σύνδεσμος λειτουργεί και, αν όχι, για ποιο λόγο. Εμφανίζονται μόνο τα προϊόντα που μπορεί να επεξεργαστεί ο τρέχων χρήστης. Ένα προϊόν χωρίς σύνδεσμο δεν εμφανίζεται στη λίστα."
+
+#: includes/class-abilities.php:77
+msgid "Only products linked to this page or post."
+msgstr "Μόνο προϊόντα που συνδέονται με αυτή τη σελίδα ή αυτήν την ανάρτηση."
+
+#: includes/class-abilities.php:82
+msgid "Only links that are not working."
+msgstr "Μόνο σύνδεσμοι που δεν λειτουργούν."
+
+#: includes/class-abilities.php:104
+msgid "How many links matched, before limit and offset."
+msgstr "Πόσοι σύνδεσμοι αντιστοιχούσαν, πριν από το όριο και τη μετατόπιση."
+
+#: includes/class-abilities.php:119
+msgid "Link a product to a fancy page"
+msgstr "Σύνδεση ενός προϊόντος με μια ειδικά διαμορφωμένη σελίδα"
+
+#: includes/class-abilities.php:120
+msgid "Makes a published page or post the front end of a product, replacing any existing link. It takes effect on the live site at once: links to the product go to the page, and the product's own URL redirects there permanently (301), which browsers may remember after the link is removed. Try it with dry_run first. Publish the page first; a draft is refused."
+msgstr "Μετατρέπει μια δημοσιευμένη σελίδα ή ανάρτηση σε προβολή ενός προϊόντος, αντικαθιστώντας οποιονδήποτε υπάρχοντα σύνδεσμο. Η αλλαγή εφαρμόζεται αμέσως στον ζωντανό ιστότοπο: οι σύνδεσμοι προς το προϊόν οδηγούν στη σελίδα, ενώ η ίδια η διεύθυνση URL του προϊόντος ανακατευθύνει μόνιμα (301) προς αυτήν, κάτι που οι φυλλομετρητές ενδέχεται να απομνημονεύσουν ακόμη και μετά την κατάργηση του συνδέσμου. Δοκιμάστε το πρώτα με το dry_run. Δημοσιεύστε πρώτα τη σελίδα· ένα πρόχειρο δεν γίνεται αποδεκτό."
+
+#: includes/class-abilities.php:128
+msgid "The published page or post to use. Its post type must be one of those from fancy-product-page/get-configuration."
+msgstr "Η δημοσιευμένη σελίδα ή η ανάρτηση που θα χρησιμοποιηθεί. Ο τύπος της ανάρτησης πρέπει να είναι ένας από αυτούς που αναφέρονται στη διεύθυνση fancy-product-page/get-configuration."
+
+#. translators: 1: the value false, 2: the value true
+#: includes/class-abilities.php:134
+#, php-format
+msgid "Whether to write the product's schema.org data to the page. Use %1$s only when something else on the page, such as an SEO plugin, already writes it. If this field is omitted, the product keeps its current setting. The setting for a new product is %2$s."
+msgstr "Εάν θα εμφανίζονται τα δεδομένα schema.org του προϊόντος στη σελίδα. Χρησιμοποιήστε το %1$s μόνο όταν κάτι άλλο στη σελίδα, όπως ένα πρόσθετο SEO, τα εμφανίζει ήδη. Εάν παραλειφθεί αυτό το πεδίο, το προϊόν διατηρεί την τρέχουσα ρύθμισή του. Η ρύθμιση για ένα νέο προϊόν είναι %2$s."
+
+#: includes/class-abilities.php:151
+msgid "Unlink a product from its fancy page"
+msgstr "Αποσύνδεση ενός προϊόντος από τη σελίδα παρουσίασής του"
+
+#: includes/class-abilities.php:152
+msgid "Returns a product to its standard WooCommerce page, at once, on the live site. The page itself is not changed or deleted. The product's structured data choice is kept for the next time it is linked."
+msgstr "Επαναφέρει ένα προϊόν στην κανονική του σελίδα στο WooCommerce, αμέσως, στον ενεργό ιστότοπο. Η ίδια η σελίδα δεν τροποποιείται ούτε διαγράφεται. Η επιλογή των δομημένων δεδομένων του προϊόντος διατηρείται για την επόμενη φορά που θα δημιουργηθεί σύνδεσμος προς αυτό."
+
 #. translators: %s is the plugin name
-#: includes/class-plugin.php:153
+#: includes/class-abilities.php:192
+#, php-format
+msgid "You are not allowed to use %s."
+msgstr "Δεν επιτρέπεται η χρήση του %s."
+
+#: includes/class-abilities.php:198
+msgid "You are not allowed to edit this product."
+msgstr "Δεν επιτρέπεται η επεξεργασία αυτού του προϊόντος."
+
+#. translators: %d is the maximum number of links one query may cover
+#: includes/class-abilities.php:247
+#, php-format
+msgid "More than %d products are linked. Narrow the query with product_id or page_id."
+msgstr "Υπάρχουν περισσότερα από %d προϊόντα που συνδέονται. Περιορίστε την αναζήτηση χρησιμοποιώντας το product_id ή το page_id."
+
+#: includes/class-abilities.php:353
+msgid "The link could not be saved."
+msgstr "Δεν ήταν δυνατή η αποθήκευση του συνδέσμου."
+
+#: includes/class-abilities.php:381
+msgid "There is no product with this ID. For a variation, use its parent product."
+msgstr "Δεν υπάρχει προϊόν με αυτόν τον κωδικό. Για μια παραλλαγή, χρησιμοποιήστε το γονικό προϊόν."
+
+#: includes/class-abilities.php:383
+msgid "This product is in the bin. Restore it first."
+msgstr "Αυτό το προϊόν βρίσκεται στον κάδο απορριμμάτων. Πρέπει πρώτα να το επαναφέρετε."
+
+#: includes/class-abilities.php:406
+msgid "There is no page or post with this ID."
+msgstr "Δεν υπάρχει σελίδα ή ανάρτηση με αυτό το αναγνωριστικό."
+
+#. translators: %s is a comma-separated list of post type names, such as page, post
+#: includes/class-abilities.php:409
+#, php-format
+msgid "This content can't be used as a fancy page. The allowed post types are: %s."
+msgstr "Αυτό το περιεχόμενο δεν μπορεί να χρησιμοποιηθεί ως «fancy page». Οι επιτρεπόμενοι τύποι δημοσιεύσεων είναι: %s."
+
+#: includes/class-abilities.php:412
+msgid "This page isn't published, so visitors couldn't see it. Publish it first."
+msgstr "Αυτή η σελίδα δεν έχει δημοσιευτεί, οπότε οι επισκέπτες δεν μπορούν να τη δουν. Πρέπει πρώτα να τη δημοσιεύσετε."
+
+#: includes/class-abilities.php:413
+msgid "Choose a different page. This one is the product itself, or another product that already has its own fancy page."
+msgstr "Επιλέξτε μια άλλη σελίδα. Αυτή εδώ αφορά το ίδιο το προϊόν ή κάποιο άλλο προϊόν που διαθέτει ήδη τη δική του ειδική σελίδα."
+
+#: includes/class-abilities.php:533
+msgid "Post types that can be used as a product's page."
+msgstr "Τύποι αναρτήσεων που μπορούν να χρησιμοποιηθούν ως σελίδα προϊόντος."
+
+#. translators: 1: attribute name for the product ID, 2: attribute name for the SKU, 3: attribute name for the quantity
+#: includes/class-abilities.php:539
+#, php-format
+msgid "Shortcode for an add-to-cart button with the price. Its attributes are named %1$s, %2$s and %3$s. Identify the product with %1$s or %2$s. For a variable product, add one button for each variation."
+msgstr "Συντομογραφία για ένα κουμπί «Προσθήκη στο καλάθι» με την τιμή. Τα χαρακτηριστικά του ονομάζονται %1$s, %2$s και %3$s. Προσδιορίστε το προϊόν με %1$s ή %2$s. Για ένα μεταβλητό προϊόν, προσθέστε ένα κουμπί για κάθε παραλλαγή."
+
+#: includes/class-abilities.php:547
+msgid "Whether a link such as ?add-to-cart=SKU works, as well as a product ID. A SKU that is only digits is read as a product ID."
+msgstr "Εάν λειτουργεί ένας σύνδεσμος όπως «?add-to-cart=SKU», καθώς και ένα αναγνωριστικό προϊόντος. Ένας κωδικός SKU που αποτελείται αποκλειστικά από ψηφία θεωρείται ως αναγνωριστικό προϊόντος."
+
+#: includes/class-abilities.php:573
+msgid "Whether the product is using the page. When false, it uses its standard page."
+msgstr "Αν το προϊόν χρησιμοποιεί τη συγκεκριμένη σελίδα. Όταν η τιμή είναι «false», χρησιμοποιεί την τυπική του σελίδα."
+
+#: includes/class-abilities.php:578
+msgid "Why the link is not working, or null."
+msgstr "Γιατί ο σύνδεσμος δεν λειτουργεί ή εμφανίζεται ως κενός;"
+
+#: includes/class-abilities.php:586
+msgid "page_shared: other products use the page, and only the newest published one that writes structured data supplies it. product_password_protected: the page is public, and the product's structured data is withheld."
+msgstr "page_shared: η σελίδα χρησιμοποιείται από άλλα προϊόντα, και τα δεδομένα παρέχονται μόνο από το πιο πρόσφατο δημοσιευμένο προϊόν που καταχωρεί δομημένα δεδομένα. product_password_protected: η σελίδα είναι δημόσια, αλλά τα δομημένα δεδομένα του προϊόντος δεν κοινοποιούνται."
+
+#: includes/class-abilities.php:591
+msgid "Other products linked to the same page."
+msgstr "Άλλα προϊόντα που συνδέονται με την ίδια σελίδα."
+
+#: includes/class-abilities.php:595
+msgid "Whether the product is set to write its schema.org data to the page."
+msgstr "Εάν το προϊόν έχει ρυθμιστεί να καταχωρεί τα δεδομένα schema.org στη σελίδα."
+
+#: includes/class-abilities.php:614
+msgid "Whether anything changed, or would have in a dry run."
+msgstr "Αν άλλαξε κάτι, ή αν θα είχε αλλάξει σε μια δοκιμαστική εκτέλεση."
+
+#: includes/class-abilities.php:619
+msgid "What the product was set to before. Keep it to undo the change: products have no revisions."
+msgstr "Η προηγούμενη ρύθμιση του προϊόντος. Διατηρήστε την για να αναιρέσετε την αλλαγή: τα προϊόντα δεν έχουν αναθεωρήσεις."
+
+#. translators: %s is the plugin name
+#: includes/class-plugin.php:179
 #, php-format
 msgid "%s needs WooCommerce. Install and activate WooCommerce to use it."
 msgstr "Το %s απαιτεί το WooCommerce. Εγκαταστήστε και ενεργοποιήστε το WooCommerce για να το χρησιμοποιήσετε."

@@ -3,7 +3,7 @@
  * Plugin Name:       Fancy Product Page
  * Plugin URI:        https://headwall-hosting.com/plugins/fancy-product-page/
  * Description:       Display a WooCommerce product using an ordinary WordPress Page or Post in place of the default single-product template.
- * Version:           1.6.0
+ * Version:           1.7.0
  * Requires at least: 6.2
  * Requires PHP:      8.2
  * Requires Plugins:  woocommerce
@@ -22,7 +22,7 @@
 // Exit if accessed directly.
 defined( 'ABSPATH' ) || die();
 
-define( 'FANCY_PRODUCT_PAGE_VERSION', '1.6.0' );
+define( 'FANCY_PRODUCT_PAGE_VERSION', '1.7.0' );
 define( 'FANCY_PRODUCT_PAGE_FILE', __FILE__ );
 define( 'FANCY_PRODUCT_PAGE_PATH', plugin_dir_path( __FILE__ ) );
 define( 'FANCY_PRODUCT_PAGE_URL', plugin_dir_url( __FILE__ ) );
@@ -49,6 +49,7 @@ require_once FANCY_PRODUCT_PAGE_PATH . 'includes/form-helpers.php';
 
 require_once FANCY_PRODUCT_PAGE_PATH . 'includes/class-product-meta-box.php';
 require_once FANCY_PRODUCT_PAGE_PATH . 'includes/class-admin-hooks.php';
+require_once FANCY_PRODUCT_PAGE_PATH . 'includes/class-abilities.php';
 require_once FANCY_PRODUCT_PAGE_PATH . 'includes/class-plugin.php';
 
 require_once FANCY_PRODUCT_PAGE_PATH . 'includes/shortcode-add-to-cart-button.php';

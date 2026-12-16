@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-16T13:44:15+00:00\n"
+"PO-Revision-Date: 2026-12-16T14:03:16+00:00\n"
 "POT-Creation-Date: 2026-06-10T10:30:56+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Fancy Product Page 1.1.0\n"
@@ -39,8 +39,162 @@ msgstr "Paul Faulkner"
 msgid "https://headwall-hosting.com/a-web-guys-blog/"
 msgstr "https://headwall-hosting.com/a-web-guys-blog/"
 
+#: includes/class-abilities.php:34
+msgid "Use an ordinary page or post as a WooCommerce product's front end."
+msgstr "Use an ordinary page or post as a WooCommerce product's front end."
+
+#: includes/class-abilities.php:48
+msgid "The WooCommerce product ID. For a variable product, the parent product."
+msgstr "The WooCommerce product ID. For a variable product, the parent product."
+
+#: includes/class-abilities.php:53
+msgid "Check the change and return the result without saving it."
+msgstr "Check the change and return the result without saving it."
+
+#: includes/class-abilities.php:58
+msgid "Get the fancy product page configuration"
+msgstr "Get the fancy product page configuration"
+
+#: includes/class-abilities.php:59
+msgid "Returns which post types can be used as a product's page, and the add-to-cart shortcode and link parameter to use on it. The post types are set in code, with a filter, and can't be changed here."
+msgstr "Returns which post types can be used as a product's page, and the add-to-cart shortcode and link parameter to use on it. The post types are set in code, with a filter, and can't be changed here."
+
+#: includes/class-abilities.php:68
+msgid "List products with a fancy page"
+msgstr "List products with a fancy page"
+
+#: includes/class-abilities.php:69
+msgid "Lists the products linked to a page or post, whether each link is working, and why not. Only products the current user can edit are listed. A product with no link is not listed."
+msgstr "Lists the products linked to a page or post, whether each link is working, and why not. Only products the current user can edit are listed. A product with no link is not listed."
+
+#: includes/class-abilities.php:77
+msgid "Only products linked to this page or post."
+msgstr "Only products linked to this page or post."
+
+#: includes/class-abilities.php:82
+msgid "Only links that are not working."
+msgstr "Only links that are not working."
+
+#: includes/class-abilities.php:104
+msgid "How many links matched, before limit and offset."
+msgstr "How many links matched, before limit and offset."
+
+#: includes/class-abilities.php:119
+msgid "Link a product to a fancy page"
+msgstr "Link a product to a fancy page"
+
+#: includes/class-abilities.php:120
+msgid "Makes a published page or post the front end of a product, replacing any existing link. It takes effect on the live site at once: links to the product go to the page, and the product's own URL redirects there permanently (301), which browsers may remember after the link is removed. Try it with dry_run first. Publish the page first; a draft is refused."
+msgstr "Makes a published page or post the front end of a product, replacing any existing link. It takes effect on the live site at once: links to the product go to the page, and the product's own URL redirects there permanently (301), which browsers may remember after the link is removed. Try it with dry_run first. Publish the page first; a draft is refused."
+
+#: includes/class-abilities.php:128
+msgid "The published page or post to use. Its post type must be one of those from fancy-product-page/get-configuration."
+msgstr "The published page or post to use. Its post type must be one of those from fancy-product-page/get-configuration."
+
+#. translators: 1: the value false, 2: the value true
+#: includes/class-abilities.php:134
+#, php-format
+msgid "Whether to write the product's schema.org data to the page. Use %1$s only when something else on the page, such as an SEO plugin, already writes it. If this field is omitted, the product keeps its current setting. The setting for a new product is %2$s."
+msgstr "Whether to write the product's schema.org data to the page. Use %1$s only when something else on the page, such as an SEO plugin, already writes it. If this field is omitted, the product keeps its current setting. The setting for a new product is %2$s."
+
+#: includes/class-abilities.php:151
+msgid "Unlink a product from its fancy page"
+msgstr "Unlink a product from its fancy page"
+
+#: includes/class-abilities.php:152
+msgid "Returns a product to its standard WooCommerce page, at once, on the live site. The page itself is not changed or deleted. The product's structured data choice is kept for the next time it is linked."
+msgstr "Returns a product to its standard WooCommerce page, at once, on the live site. The page itself is not changed or deleted. The product's structured data choice is kept for the next time it is linked."
+
 #. translators: %s is the plugin name
-#: includes/class-plugin.php:153
+#: includes/class-abilities.php:192
+#, php-format
+msgid "You are not allowed to use %s."
+msgstr "You are not allowed to use %s."
+
+#: includes/class-abilities.php:198
+msgid "You are not allowed to edit this product."
+msgstr "You are not allowed to edit this product."
+
+#. translators: %d is the maximum number of links one query may cover
+#: includes/class-abilities.php:247
+#, php-format
+msgid "More than %d products are linked. Narrow the query with product_id or page_id."
+msgstr "More than %d products are linked. Narrow the query with product_id or page_id."
+
+#: includes/class-abilities.php:353
+msgid "The link could not be saved."
+msgstr "The link could not be saved."
+
+#: includes/class-abilities.php:381
+msgid "There is no product with this ID. For a variation, use its parent product."
+msgstr "There is no product with this ID. For a variation, use its parent product."
+
+#: includes/class-abilities.php:383
+msgid "This product is in the bin. Restore it first."
+msgstr "This product is in the bin. Restore it first."
+
+#: includes/class-abilities.php:406
+msgid "There is no page or post with this ID."
+msgstr "There is no page or post with this ID."
+
+#. translators: %s is a comma-separated list of post type names, such as page, post
+#: includes/class-abilities.php:409
+#, php-format
+msgid "This content can't be used as a fancy page. The allowed post types are: %s."
+msgstr "This content can't be used as a fancy page. The allowed post types are: %s."
+
+#: includes/class-abilities.php:412
+msgid "This page isn't published, so visitors couldn't see it. Publish it first."
+msgstr "This page isn't published, so visitors couldn't see it. Publish it first."
+
+#: includes/class-abilities.php:413
+msgid "Choose a different page. This one is the product itself, or another product that already has its own fancy page."
+msgstr "Choose a different page. This one is the product itself, or another product that already has its own fancy page."
+
+#: includes/class-abilities.php:533
+msgid "Post types that can be used as a product's page."
+msgstr "Post types that can be used as a product's page."
+
+#. translators: 1: attribute name for the product ID, 2: attribute name for the SKU, 3: attribute name for the quantity
+#: includes/class-abilities.php:539
+#, php-format
+msgid "Shortcode for an add-to-cart button with the price. Its attributes are named %1$s, %2$s and %3$s. Identify the product with %1$s or %2$s. For a variable product, add one button for each variation."
+msgstr "Shortcode for an add-to-cart button with the price. Its attributes are named %1$s, %2$s and %3$s. Identify the product with %1$s or %2$s. For a variable product, add one button for each variation."
+
+#: includes/class-abilities.php:547
+msgid "Whether a link such as ?add-to-cart=SKU works, as well as a product ID. A SKU that is only digits is read as a product ID."
+msgstr "Whether a link such as ?add-to-cart=SKU works, as well as a product ID. A SKU that is only digits is read as a product ID."
+
+#: includes/class-abilities.php:573
+msgid "Whether the product is using the page. When false, it uses its standard page."
+msgstr "Whether the product is using the page. When false, it uses its standard page."
+
+#: includes/class-abilities.php:578
+msgid "Why the link is not working, or null."
+msgstr "Why the link is not working, or null."
+
+#: includes/class-abilities.php:586
+msgid "page_shared: other products use the page, and only the newest published one that writes structured data supplies it. product_password_protected: the page is public, and the product's structured data is withheld."
+msgstr "page_shared: other products use the page, and only the newest published one that writes structured data supplies it. product_password_protected: the page is public, and the product's structured data is withheld."
+
+#: includes/class-abilities.php:591
+msgid "Other products linked to the same page."
+msgstr "Other products linked to the same page."
+
+#: includes/class-abilities.php:595
+msgid "Whether the product is set to write its schema.org data to the page."
+msgstr "Whether the product is set to write its schema.org data to the page."
+
+#: includes/class-abilities.php:614
+msgid "Whether anything changed, or would have in a dry run."
+msgstr "Whether anything changed, or would have in a dry run."
+
+#: includes/class-abilities.php:619
+msgid "What the product was set to before. Keep it to undo the change: products have no revisions."
+msgstr "What the product was set to before. Keep it to undo the change: products have no revisions."
+
+#. translators: %s is the plugin name
+#: includes/class-plugin.php:179
 #, php-format
 msgid "%s needs WooCommerce. Install and activate WooCommerce to use it."
 msgstr "%s needs WooCommerce. Install and activate WooCommerce to use it."

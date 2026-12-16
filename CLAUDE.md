@@ -42,8 +42,18 @@ its tag never shows as text.
 - `add_meta_boxes_product`, `save_post_product` → `Product_Meta_Box`; `admin_enqueue_scripts` →
   `Admin_Hooks`, the meta box stylesheet
 
+- `wp_abilities_api_categories_init`, `wp_abilities_api_init` (WordPress 6.9+) → `Abilities`: four
+  abilities for AI agents, always on
+
 Every lookup goes through `get_fancy_product_page_id()`, which returns 0 unless the product
-exists, the mapped post is one of `get_fancy_page_post_types()`, and it is **published**.
+exists and `get_fancy_page_problem()` finds nothing wrong with the page: it must be one of
+`get_fancy_page_post_types()` and **published**. The abilities report that same check, and store
+links with the same functions as the meta box.
+
+## High-Impact Code
+
+`Abilities::check_permission()` and `Abilities::save_and_report()`: they decide who can change the
+live shop remotely, and make the change.
 
 ## Key Files
 
@@ -52,10 +62,11 @@ exists, the mapped post is one of `get_fancy_page_post_types()`, and it is **pub
 | `fancy-product-page.php` | Header, constants and their deprecated `PP_FPP_*` aliases, requires, updater, run |
 | `constants.php` | Meta keys, field and nonce names, meta box ID, style handle, redirect code, updater repo |
 | `functions.php` | `has_fancy_product_page()`, global namespace |
-| `functions-private.php` | `get_fancy_product_page_id()`, `get_fancy_page_post_types()` (static memo), `is_fancy_page_product_schema_suppressed()`, `is_product_purchasable()`, `verify_meta_box_nonce()` (declared in `phpcs.xml`), `log_error()` |
+| `functions-private.php` | `get_fancy_product_page_id()`, `get_fancy_page_problem()`, `get_fancy_page_post_types()` (static memo), `save_fancy_product_page_id()`, `save_fancy_page_product_schema_choice()`, `is_fancy_page_product_schema_suppressed()`, `is_product_purchasable()`, `verify_meta_box_nonce()` (declared in `phpcs.xml`), `log_error()` |
 | `includes/class-plugin.php` | Every hook (`run()`, `boot()`), lazy getters and the front-end behaviour |
 | `includes/class-product-meta-box.php` | Meta box render, save and save checks |
 | `includes/class-admin-hooks.php` | Meta box stylesheet, for `edit_products` |
+| `includes/class-abilities.php` | The four abilities: schemas, permission, callbacks |
 | `includes/form-helpers.php` | `is_woocommerce_available()`, `get_select_list_html()`, `get_checkbox_html()` (declared auto-escaped in `phpcs.xml`) |
 | `includes/shortcode-add-to-cart-button.php` | `[add_to_cart_btn id sku qty]` |
 | `includes/class-github-updater.php` | Copied from Quick 2FA; change only `namespace` and `@package` |
@@ -78,8 +89,9 @@ The skill's `public-contracts.md` has the rules. This plugin's:
 
 | Contract | Names |
 |----------|-------|
-| Filters | `fancy_product_page_post_types`, `fancy_product_page_updater_enabled` |
+| Filters | `fancy_product_page_post_types`, `fancy_product_page_abilities_capability`, `fancy_product_page_updater_enabled` |
 | Theme helper | `has_fancy_product_page( int $product_id ): bool`, global namespace |
+| Abilities | `fancy-product-page/get-configuration`, `/list-links`, `/link-product`, `/unlink-product`, their fields and error codes |
 | Shortcode | `[add_to_cart_btn id="" sku="" qty=""]` and its markup classes |
 | URL | `?add-to-cart=<SKU>` |
 | Stored keys | `_fancy_product_page`, `_suppress_fancy_page_product_schema` |
@@ -89,15 +101,16 @@ The skill's `public-contracts.md` has the rules. This plugin's:
 | Global variable | `$pp_fpp_plugin` |
 | Deprecated method | `Plugin::output_structured_data()`, deprecated 1.3.0, remove in 2.0.0 |
 
-All of them are documented in `docs/developers/hooks-and-filters.md` and
-`docs/developers/architecture.md`.
+They are documented in `docs/developers/`: `hooks-and-filters.md`, `abilities.md` and
+`architecture.md`.
 
 ## Testing
 
-`dev-notes/testing/test-plugin.php` creates its own pages and products and deletes them:
+The harnesses in `dev-notes/testing/` create their own content and users and delete them:
 
 ```bash
 wp eval-file wp-content/plugins/fancy-product-page/dev-notes/testing/test-plugin.php
+wp eval-file wp-content/plugins/fancy-product-page/dev-notes/testing/test-abilities.php
 ```
 
 `get_fancy_page_post_types()` memoises per request, so filtered post-type cases are checked
@@ -105,7 +118,7 @@ with one `wp eval` each. The redirect and the JSON-LD are checked over HTTP with
 temporary page and product. On the dev site, anonymous `?add-to-cart=` requests get a bare 302
 with no cart cookie even for a numeric ID, so the SKU conversion is tested in-process.
 
-It must pass before a release.
+Both must pass before a release.
 
 ## Release
 
@@ -116,12 +129,13 @@ Follow the skill's `release.md` (public). The updater's repository is `UPDATER_G
 
 `docs/` (tracked, public):
 
-- `docs/getting-started.md`, `docs/usage.md`, `docs/shortcode.md`: site administrators
-- `docs/developers/architecture.md`, `docs/developers/hooks-and-filters.md`: developers
+- `docs/getting-started.md`, `docs/usage.md`, `docs/shortcode.md`, `docs/ai-agents.md`: site administrators
+- `docs/developers/architecture.md`, `docs/developers/hooks-and-filters.md`,
+  `docs/developers/abilities.md`: developers
 
 `dev-notes/` (private, untracked):
 
-- `dev-notes/testing/`: the harness
+- `dev-notes/testing/`: the harnesses
 - `dev-notes/archive/`: the tracker and snag list from before HISP; don't update them
 
 <!-- wp-translate:begin v=1.2.0 hash=562171e8e3562ab27909d7894626c32c46519921f9c7784bb699f12b25f7b701 -->
