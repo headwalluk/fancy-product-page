@@ -12,7 +12,7 @@
 
 - WordPress 6.2 or later
 - PHP 8.2 or later
-- WooCommerce 6.0 or later, active. Without it the plugin shows a notice in the admin and does nothing else
+- WooCommerce 6.0 or later, active. Without it the plugin shows administrators a notice, and its product features are off
 
 ## Install
 

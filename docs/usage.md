@@ -32,7 +32,7 @@ or by SKU:
 
 1. Edit the WooCommerce **product**.
 2. Find the **Fancy Product Page** meta box.
-3. In the dropdown, choose the page you published. On sites with ten or more to choose from, type part of the title to search. The default option, *Standard WooCommerce product page*, leaves the product using WooCommerce's normal template.
+3. In the dropdown, choose the page you published. If the list is long, it has a search box: type part of the title. The default option, *Standard WooCommerce product page*, leaves the product using WooCommerce's normal template.
 4. Leave **Write the structured data to the fancy product page?** ticked (the default). Only untick it if something else on that page — an SEO plugin, or hand-written markup — already outputs product schema.org data, in which case two sets of product JSON-LD would compete.
 5. **Update** the product.
 
@@ -41,7 +41,7 @@ That's it. Links generated for the product (menus, related products, shop loop) 
 ## 3. Verify
 
 - Visit the shop or a place that links to the product — the link should land on your page.
-- View the page source and confirm a `application/ld+json` block describing the product is present.
+- View the page source and confirm an `application/ld+json` block describing the product is present.
 - Use the add-to-cart button on the page and confirm the product reaches the cart.
 
 ## Choosing which content types are allowed
@@ -62,4 +62,9 @@ By default you can pick **Pages** and **Posts**. Developers can broaden or narro
 
 The plugin stores no personal data. It keeps two settings on each product you configure: the chosen page, and whether to write structured data to it.
 
-Nothing about your site, customers or products is sent to an external service. The only outbound requests are the update check: the latest release from `api.github.com`, and that release's `fancy-product-page.php` from `raw.githubusercontent.com` for its PHP and WordPress requirements, at most every 12 hours. Both send a plain `WordPress` user agent, not WordPress's default, which names the site's URL; GitHub sees only the server's IP address. Turn the check off with the `fancy_product_page_updater_enabled` [filter](developers/hooks-and-filters.md#fancy_product_page_updater_enabled).
+Nothing about your customers or products is sent to an external service. The plugin's only outbound requests go to GitHub:
+
+- **Checking for updates:** the latest release from `api.github.com`, and that release's `fancy-product-page.php` from `raw.githubusercontent.com` for its PHP and WordPress requirements. The result is kept for 12 hours, or one hour after a failure. Both requests send a plain `WordPress` user agent, so GitHub sees only the server's IP address
+- **Installing an update:** WordPress downloads the zip from `github.com` itself, with its usual user agent, which includes your site's URL
+
+Turn updates off with the `fancy_product_page_updater_enabled` [filter](developers/hooks-and-filters.md#fancy_product_page_updater_enabled).

@@ -10,17 +10,17 @@ The filters, the `has_fancy_product_page()` helper, the `[add_to_cart_btn]` shor
 | --- | --- | --- | --- |
 | `init` | action | `Plugin::load_textdomain()` | Load translations from the bundled `languages/` directory. |
 | `before_woocommerce_init` | action | `Plugin::declare_woocommerce_compatibility()` | Declare HPOS and Checkout block compatibility. |
-| `plugins_loaded` | action | `Plugin::boot()` | Register the hooks below if WooCommerce is active, otherwise only the notice. |
+| `plugins_loaded` | action | `Plugin::boot()` | If WooCommerce is active, register the hooks from `post_type_link` to `admin_enqueue_scripts` below; otherwise only the notice. |
 | `admin_notices` | action | `Plugin::render_woocommerce_missing_notice()` | Say that WooCommerce is missing. Registered only when it is. |
 | `post_type_link` | filter | `Plugin::override_product_permalink()` | Rewrite a product's permalink to its fancy page. |
-| `template_redirect` | action | `Plugin::maybe_redirect_to_fancy_page()` | 301-redirect the product's own URL to its fancy page. |
-| `wp` | action | `Plugin::late_init()` | On a fancy page (any post type in `get_fancy_page_post_types()`), generate WooCommerce's structured data for its product, unless the product has opted out. |
+| `template_redirect` | action | `Plugin::maybe_redirect_to_fancy_page()` | 301-redirect the product's own URL to its fancy page, except for a preview. |
+| `wp` | action | `Plugin::late_init()` | On a fancy page (any post type in `get_fancy_page_post_types()`), generate WooCommerce's structured data for the newest published product mapped to it that hasn't opted out and has no password. |
 | `woocommerce_structured_data_type_for_page` | filter | `Plugin::structured_data_types_for_page()` | Add `product` to the page's structured-data types so the JSON-LD is output. |
 | `wp_loaded` (priority 19) | action | `Plugin::add_to_cart_action()` | Convert a non-numeric `add-to-cart` value (SKU) to a product ID. Registered only when `CONVERT_ADD_TO_CART_SKU_TO_ID` is `true`. |
 | `add_meta_boxes_product` | action | `Product_Meta_Box::register_meta_box()` | Register the "Fancy Product Page" meta box. |
 | `save_post_product` | action | `Product_Meta_Box::save()` | Save (or delete) the chosen page ID and the structured-data opt-out. |
 | `admin_enqueue_scripts` | action | `Admin_Hooks::admin_enqueue_scripts()` | Enqueue `assets/css/product-meta-box.css` on the product add, edit and list screens. |
-| `add_shortcode( 'add_to_cart_btn' )` | shortcode | `do_shortcode_add_to_cart_btn()` | The add-to-cart button (see [the shortcode reference](../shortcode.md)). |
+| `add_shortcode( 'add_to_cart_btn' )` | shortcode | `do_shortcode_add_to_cart_btn()` | The add-to-cart button, registered with or without WooCommerce (see [the shortcode reference](../shortcode.md)). |
 
 `Github_Updater` is loaded on admin, cron and WP-CLI requests only:
 
@@ -41,9 +41,9 @@ Controls which post types may be used as a fancy product page (i.e. what appears
 
 - **Default:** `[ 'page', 'post' ]`
 - **Parameter:** `array $post_types`
-- **Return:** `array`
+- **Return:** `array` of post type names. If it holds none, pages and posts are used and an error is logged
 
-If you add `product`, a product can use another product's page, but not one that has a fancy page of its own: that mapping is ignored, because it could loop.
+The filter runs once per request. If you add `product`, a product can use another product's page, but not one that has a fancy page of its own: that mapping is ignored, because it could loop.
 
 ```php
 // Allow a custom 'landing' post type to be used as a fancy product page.
@@ -55,7 +55,7 @@ add_filter( 'fancy_product_page_post_types', function ( $post_types ) {
 
 ### `fancy_product_page_updater_enabled`
 
-Controls whether the plugin checks its GitHub releases for updates. Return `false` to switch updates off for this plugin only. An update already offered is hidden too — useful on staging, or to pin a site to its current version.
+Controls whether the plugin checks its GitHub releases for updates. Return `false` to switch updates off for this plugin only, which is useful on staging or to pin a site to its current version. An update already on offer is hidden too.
 
 - **Default:** `true`
 - **Parameter:** `bool $enabled`
@@ -67,7 +67,7 @@ add_filter( 'fancy_product_page_updater_enabled', '__return_false' );
 
 ## Theme-facing helper
 
-`has_fancy_product_page( int $product_id ): bool` (global namespace, `functions.php`) — returns `true` if the given product has an associated fancy page. Useful in theme templates.
+`has_fancy_product_page( int $product_id ): bool` (global namespace, `functions.php`) — returns `true` if the given product has a fancy page in use, which means a published one. Useful in theme templates.
 
 ```php
 if ( has_fancy_product_page( get_the_ID() ) ) {

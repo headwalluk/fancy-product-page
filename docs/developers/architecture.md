@@ -39,11 +39,12 @@ The one exception is `Github_Updater`, which registers the plugin-update hooks i
 
 ```
 fancy-product-page.php            header, constants, requires, updater, run
-constants.php                     meta keys, field and nonce names, style handle, updater repo
+constants.php                     plugin name, meta keys, field and nonce names, style handle,
+                                  shortcode tag, updater repo
 functions.php                     global, theme-facing: has_fancy_product_page()
 functions-private.php             get_fancy_product_page_id(), get_fancy_page_post_types(),
-                                  is_fancy_page_product_schema_suppressed(), verify_meta_box_nonce(),
-                                  log_error()
+                                  is_fancy_page_product_schema_suppressed(), is_product_purchasable(),
+                                  verify_meta_box_nonce(), log_error()
 includes/class-plugin.php         Plugin: hooks, permalinks, redirect, structured data, SKU add-to-cart
 includes/class-product-meta-box.php  Product_Meta_Box: render, save, save checks
 includes/class-admin-hooks.php    Admin_Hooks: the meta box stylesheet
@@ -62,10 +63,10 @@ uninstall.php                     deletes the updater cache
 It reads the latest GitHub release, and the released plugin header for its PHP and WordPress requirements. It offers the release through the WordPress update transient when it is newer than the version in the plugin header, fills the "View details" modal, and refuses a background auto-update the site is too old for. A successful lookup is cached for 12 hours (`fancy_product_page_github_release`); a failed one backs off for an hour (`fancy_product_page_github_failed`). To force a fresh check:
 
 ```bash
-wp eval 'Fancy_Product_Page\Github_Updater::delete_cache( "fancy-product-page" );'
+wp eval 'Fancy_Product_Page\Github_Updater::delete_cache( "fancy-product-page" ); wp_clean_plugins_cache(); wp_update_plugins();'
 ```
 
-Each release must attach `fancy-product-page.zip`. `.github/workflows/release.yml` builds it when a `v*.*.*` tag is pushed, and refuses to build unless the plugin header `Version:` and `FANCY_PRODUCT_PAGE_VERSION` both match the tag.
+Each release must attach `fancy-product-page.zip`. `.github/workflows/release.yml` builds it when a `v*.*.*` tag is pushed, and refuses to build unless the tag is numeric (`vX.Y.Z`) and the plugin header `Version:` and `FANCY_PRODUCT_PAGE_VERSION` both match the tag.
 
 ## Data model
 
