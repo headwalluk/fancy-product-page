@@ -2,6 +2,7 @@
 <ruleset name="Fancy Product Page Standards">
 	<description>WordPress Coding Standards for the Fancy Product Page Plugin</description>
 
+	<!-- WordPress and PHP floors; match "Requires at least" and "Requires PHP" in fancy-product-page.php. -->
 	<config name="minimum_wp_version" value="6.2"/>
 	<config name="testVersion" value="8.2-"/>
 
@@ -49,6 +50,15 @@
 		<properties>
 			<property name="custom_capabilities" type="array">
 				<element value="edit_products"/>
+			</property>
+		</properties>
+	</rule>
+
+	<!-- The meta box nonce is checked in verify_meta_box_nonce() (functions-private.php). -->
+	<rule ref="WordPress.Security.NonceVerification">
+		<properties>
+			<property name="customNonceVerificationFunctions" type="array">
+				<element value="verify_meta_box_nonce"/>
 			</property>
 		</properties>
 	</rule>

@@ -1,6 +1,6 @@
-# Administrator guide
+# Usage
 
-A step-by-step walkthrough for using Fancy Product Page.
+How to give a product a fancy page. To install the plugin first, see [getting started](getting-started.md).
 
 ## Concept
 
@@ -51,19 +51,15 @@ By default you can pick **Pages** and **Posts**. Developers can broaden or narro
 ## Notes and current limitations
 
 - The original `/product/...` URL is **301-redirected** to the fancy page, so both visitors and search engines land on the fancy page rather than WooCommerce's default single-product template.
+- **Previewing** a product shows the product itself, not its fancy page.
+- **Several products can share one page.** Their links and URLs all go to it, but it carries the structured data of only one: the newest published product whose **Write the structured data** box is ticked. Untick the box on the others to choose which.
+- A **password-protected** product still links and redirects to its fancy page, which visitors see without the password. Its structured data is left out, because it would include the product's description. Put a password on the page as well if it should be protected.
 - The plugin has no settings page; configuration is per-product via the meta box.
-- The plugin updates itself from its GitHub releases. New versions appear in **Dashboard → Updates** like any other plugin update.
-- The fancy page must be **published**. If you move it to draft, make it private or bin it, the product goes back to its standard WooCommerce page until you publish it again; your choice in the meta box is kept.
+- The fancy page must be **published**. If you move it to draft, make it private or bin it, the product goes back to its standard WooCommerce page until you publish it again; your choice in the meta box is kept, and the dropdown shows the page's status beside it.
 - Deleting the plugin leaves each product's choice of page in place, so reinstalling restores it. Without the plugin it does nothing.
-
-## Requirements
-
-- WordPress 6.2 or later
-- PHP 8.2 or later
-- WooCommerce 6.0 or later
 
 ## Privacy
 
 The plugin stores no personal data. It keeps two settings on each product you configure: the chosen page, and whether to write structured data to it.
 
-To check for updates, it asks `api.github.com` for the latest release, at most every 12 hours. Like every request WordPress makes, that request carries your site's address in its user agent; it sends nothing about your customers or products.
+Nothing about your site, customers or products is sent to an external service. The only outbound requests are the update check: the latest release from `api.github.com`, and that release's `fancy-product-page.php` from `raw.githubusercontent.com` for its PHP and WordPress requirements, at most every 12 hours. Both send a plain `WordPress` user agent, not WordPress's default, which names the site's URL; GitHub sees only the server's IP address. Turn the check off with the `fancy_product_page_updater_enabled` [filter](developers/hooks-and-filters.md#fancy_product_page_updater_enabled).

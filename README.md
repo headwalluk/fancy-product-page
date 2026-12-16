@@ -1,48 +1,29 @@
 # Fancy Product Page
 
-![WordPress](https://img.shields.io/badge/WordPress-6.2%2B-21759B?logo=wordpress&logoColor=white)
-![WooCommerce](https://img.shields.io/badge/WooCommerce-required-7F54B3?logo=woocommerce&logoColor=white)
-![PHP](https://img.shields.io/badge/PHP-8.2%2B-777BB4?logo=php&logoColor=white)
-![License](https://img.shields.io/badge/license-GPLv2%20or%20later-blue)
+[![Version](https://img.shields.io/github/v/release/headwalluk/fancy-product-page?label=version&color=blue)](https://github.com/headwalluk/fancy-product-page/releases/latest)
+[![PHP](https://img.shields.io/badge/PHP-8.2+-purple.svg)](https://www.php.net/)
+[![WordPress](https://img.shields.io/badge/WordPress-6.2+-21759B.svg)](https://wordpress.org/)
+[![License](https://img.shields.io/badge/license-GPL--2.0+-green.svg)](LICENSE)
 
-A WordPress / WooCommerce plugin that lets you display a WooCommerce **product** using an ordinary WordPress **Page** (or Post) in place of the default single-product template.
+Fancy Product Page lets a WooCommerce product use an ordinary WordPress Page or Post as its front end, in place of the standard product template. Choose the page on the product's edit screen, and the shop, menus and related-product links all go to it. The product's own URL redirects there too.
 
-Build a rich, bespoke landing page for a product in the page editor (or a page builder such as GenerateBlocks / Elementor), associate it with a WooCommerce product, and the whole site — menus, related-product links, the shop loop — points at that page while the underlying product is still sold through WooCommerce. The plugin keeps WooCommerce's SEO structured data, permalinks, and add-to-cart behaviour working on the substituted page.
-
-## What it does
-
-- **Page-as-product** — associate any published Page/Post with a product via a "Fancy Product Page" selector on the product editor.
-- **Permalink override** — every link WordPress/WooCommerce generates for that product resolves to the chosen page instead of `/product/...`.
-- **SEO structured data** — injects WooCommerce product schema.org JSON-LD into the substituted page so search engines still see a product.
-- **Add to cart by SKU** — `?add-to-cart=<SKU>` works alongside the usual numeric product ID.
-- **`[add_to_cart_btn]` shortcode** — drop a themed add-to-cart button (by id or SKU, with quantity and price) anywhere in the page.
-
-## Requirements
-
-- WordPress 6.2+
-- WooCommerce (active)
-- PHP 8.2+
-
-## Installation
-
-1. Copy the `fancy-product-page` directory into `wp-content/plugins/`.
-2. Activate **Fancy Product Page** in **Plugins**.
-3. Edit a WooCommerce product, find the **Fancy Product Page** meta box, and choose the Page/Post to use as its front-end.
-
-## Updates
-
-The plugin self-updates from its GitHub releases. Once installed, new tagged releases appear in **Dashboard → Updates** like any other plugin update. Releases are built automatically by `.github/workflows/release.yml` when a `v*.*.*` tag is pushed. Update checks can be disabled with the `fancy_product_page_updater_enabled` filter.
-
-## Usage
-
-See [docs/usage.md](docs/usage.md) for a step-by-step walkthrough, and [docs/shortcode.md](docs/shortcode.md) for the `[add_to_cart_btn]` reference.
+It is for shop owners and site builders who want a purpose-built landing page for a product, made in the block editor or a page builder, while WooCommerce carries on selling the product as normal. The page gets the product's structured data for search engines, and a shortcode adds an add-to-cart button anywhere on it.
 
 ## Documentation
 
-[docs/README.md](docs/README.md) is the index. Site administrators start with [usage](docs/usage.md) and the [shortcode reference](docs/shortcode.md); developers with [architecture](docs/developers/architecture.md) and [hooks and filters](docs/developers/hooks-and-filters.md).
+### Site owners
 
-See also [CLAUDE.md](CLAUDE.md) for the coding conventions, and [CHANGELOG.md](CHANGELOG.md) for per-version release notes.
+- [Getting started](docs/getting-started.md): requirements, installing and updating
+- [Usage](docs/usage.md): build a page, connect it to a product and check it works; privacy
+- [The `[add_to_cart_btn]` shortcode](docs/shortcode.md): attributes, output and examples
 
-## License
+### Developers
 
-Licensed under [GPLv2 or later](LICENSE). Maintained by [Headwall Hosting](https://headwall-hosting.com).
+- [Architecture](docs/developers/architecture.md): bootstrap, classes, data model and request flows
+- [Hooks and filters](docs/developers/hooks-and-filters.md): the public extension surface, and the hooks the plugin uses
+- [Changelog](CHANGELOG.md): every release
+- [Security policy](SECURITY.md): how to report a vulnerability
+
+## Licence
+
+GPL v2 or later. See [LICENSE](LICENSE).

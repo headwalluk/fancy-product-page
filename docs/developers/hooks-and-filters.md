@@ -1,6 +1,6 @@
 # Hooks and filters
 
-WordPress / WooCommerce hooks this plugin consumes, and the filters it provides for customisation. Callbacks are registered in `Plugin::run()` (`includes/class-plugin.php`) unless the table says otherwise; see [architecture](architecture.md#where-hooks-are-registered).
+WordPress / WooCommerce hooks this plugin consumes, and the filters it provides for customisation. Callbacks are registered in `Plugin::run()` and `Plugin::boot()` (`includes/class-plugin.php`), the updater's in its constructor; see [architecture](architecture.md#where-hooks-are-registered).
 
 The filters, the `has_fancy_product_page()` helper, the `[add_to_cart_btn]` shortcode and the `?add-to-cart=<SKU>` URL form are public contracts: renaming or removing any of them breaks sites that use them.
 
@@ -9,19 +9,29 @@ The filters, the `has_fancy_product_page()` helper, the `[add_to_cart_btn]` shor
 | Hook | Type | Callback | Purpose |
 | --- | --- | --- | --- |
 | `init` | action | `Plugin::load_textdomain()` | Load translations from the bundled `languages/` directory. |
-| `post_type_link` | filter | `Plugin::override_product_permalink()` | Rewrite a product's permalink to its associated fancy page. |
-| `wp` | action | `Plugin::late_init()` | On a fancy product page (any post type in `get_fancy_page_post_types()`), generate WooCommerce product structured data for the owning product, unless that product has opted out. |
+| `before_woocommerce_init` | action | `Plugin::declare_woocommerce_compatibility()` | Declare HPOS and Checkout block compatibility. |
+| `plugins_loaded` | action | `Plugin::boot()` | Register the hooks below if WooCommerce is active, otherwise only the notice. |
+| `admin_notices` | action | `Plugin::render_woocommerce_missing_notice()` | Say that WooCommerce is missing. Registered only when it is. |
+| `post_type_link` | filter | `Plugin::override_product_permalink()` | Rewrite a product's permalink to its fancy page. |
+| `template_redirect` | action | `Plugin::maybe_redirect_to_fancy_page()` | 301-redirect the product's own URL to its fancy page. |
+| `wp` | action | `Plugin::late_init()` | On a fancy page (any post type in `get_fancy_page_post_types()`), generate WooCommerce's structured data for its product, unless the product has opted out. |
 | `woocommerce_structured_data_type_for_page` | filter | `Plugin::structured_data_types_for_page()` | Add `product` to the page's structured-data types so the JSON-LD is output. |
 | `wp_loaded` (priority 19) | action | `Plugin::add_to_cart_action()` | Convert a non-numeric `add-to-cart` value (SKU) to a product ID. Registered only when `CONVERT_ADD_TO_CART_SKU_TO_ID` is `true`. |
-| `admin_init` | action | `Plugin::admin_init()` | Register admin asset hooks, instantiate the product meta box, handle settings save. |
-| `admin_enqueue_scripts` | action | `Admin_Hooks::admin_enqueue_scripts()` | Enqueue `assets/fpp-admin.css` on the product add/edit/list screens. |
-| `add_meta_boxes` | action | `Product_Meta_Box::register_meta_box()` | Register the "Fancy Product Page" meta box on the `product` post type. Registered by the `Product_Meta_Box` constructor. |
-| `save_post` | action | `Product_Meta_Box::save()` | Persist (or delete) the chosen page ID and the structured-data opt-out on the product. Registered by the `Product_Meta_Box` constructor. |
-| `template_redirect` | action | `Plugin::maybe_redirect_to_fancy_page()` | 301-redirect the canonical `/product/...` URL to the product's fancy page. |
-| `add_shortcode( 'add_to_cart_btn' )` | shortcode | `do_shortcode_add_to_cart_btn()` | Themed add-to-cart button (see [the shortcode reference](../shortcode.md)). Registered when `includes/shortcode-add-to-cart-button.php` loads. |
-| `pre_set_site_transient_update_plugins` | filter | `Github_Updater::check_for_update()` | Offer a newer GitHub release as a plugin update. Registered by the `Github_Updater` constructor, on admin, cron and WP-CLI requests only. |
-| `plugins_api` | filter | `Github_Updater::plugin_info()` | Fill the "View details" modal from the GitHub release. Registered by the `Github_Updater` constructor. |
-| `upgrader_process_complete` | action | `Github_Updater::clear_cache()` | Clear the cached release data after this plugin updates. Registered by the `Github_Updater` constructor. |
+| `add_meta_boxes_product` | action | `Product_Meta_Box::register_meta_box()` | Register the "Fancy Product Page" meta box. |
+| `save_post_product` | action | `Product_Meta_Box::save()` | Save (or delete) the chosen page ID and the structured-data opt-out. |
+| `admin_enqueue_scripts` | action | `Admin_Hooks::admin_enqueue_scripts()` | Enqueue `assets/css/product-meta-box.css` on the product add, edit and list screens. |
+| `add_shortcode( 'add_to_cart_btn' )` | shortcode | `do_shortcode_add_to_cart_btn()` | The add-to-cart button (see [the shortcode reference](../shortcode.md)). |
+
+`Github_Updater` is loaded on admin, cron and WP-CLI requests only:
+
+| Hook | Type | Callback | Purpose |
+| --- | --- | --- | --- |
+| `pre_set_site_transient_update_plugins` | filter | `check_for_update()` | Offer a newer GitHub release as a plugin update. |
+| `site_transient_update_plugins` | filter | `withdraw_offer_when_disabled()` | Hide a stored offer while updates are switched off. |
+| `auto_update_plugin` | filter | `block_incompatible_auto_update()` | Refuse an auto-update that needs a newer WordPress or PHP. |
+| `plugins_api` | filter | `plugin_info()` | Fill the "View details" modal. |
+| `upgrader_post_install` | filter | `note_files_replaced()` | Note that this request replaced the plugin's files. |
+| `upgrader_process_complete` | action | `clear_cache()` | Clear the cached release data after this plugin updates. |
 
 ## Filters provided
 
@@ -33,6 +43,8 @@ Controls which post types may be used as a fancy product page (i.e. what appears
 - **Parameter:** `array $post_types`
 - **Return:** `array`
 
+If you add `product`, a product can use another product's page, but not one that has a fancy page of its own: that mapping is ignored, because it could loop.
+
 ```php
 // Allow a custom 'landing' post type to be used as a fancy product page.
 add_filter( 'fancy_product_page_post_types', function ( $post_types ) {
@@ -43,7 +55,7 @@ add_filter( 'fancy_product_page_post_types', function ( $post_types ) {
 
 ### `fancy_product_page_updater_enabled`
 
-Controls whether the plugin checks its GitHub releases for updates. Return `false` to switch update checks off for this plugin only — useful on staging, or to pin a site to its current version.
+Controls whether the plugin checks its GitHub releases for updates. Return `false` to switch updates off for this plugin only. An update already offered is hidden too — useful on staging, or to pin a site to its current version.
 
 - **Default:** `true`
 - **Parameter:** `bool $enabled`

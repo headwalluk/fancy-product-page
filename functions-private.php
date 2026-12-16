@@ -45,6 +45,8 @@ function get_fancy_product_page_id( int $product_id = 0 ): int {
 		// Mapped post is not an eligible fancy-page type.
 	} elseif ( 'publish' !== get_post_status( $fancy_product_page_id ) ) {
 		// A draft, private or trashed page would send visitors to a page they can't see.
+	} elseif ( POST_TYPE_PRODUCT === get_post_type( $fancy_product_page_id ) && (int) get_post_meta( $fancy_product_page_id, META_FANCY_PRODUCT_PAGE_ID, true ) > 0 ) {
+		// The filter can allow products as fancy pages; one with its own mapping could lead back here in a loop.
 	} else {
 		$post_id = $fancy_product_page_id;
 	}
@@ -68,6 +70,26 @@ function is_fancy_page_product_schema_suppressed( int $product_id ): bool {
 	}
 
 	return $is_suppressed;
+}
+
+/**
+ * Check whether the current visitor can buy a product, and so may see its price and button.
+ *
+ * @since 1.6.0
+ *
+ * @param \WC_Product $product Product or variation.
+ * @return bool True when WooCommerce would sell it to this visitor.
+ */
+function is_product_purchasable( \WC_Product $product ): bool {
+	$is_parent_viewable = true;
+
+	// Before WooCommerce 11.1, a variation's is_purchasable() ignores its parent's status.
+	if ( $product->is_type( 'variation' ) ) {
+		$parent_id          = $product->get_parent_id();
+		$is_parent_viewable = 'publish' === get_post_status( $parent_id ) || current_user_can( 'edit_post', $parent_id );
+	}
+
+	return $is_parent_viewable && $product->is_purchasable();
 }
 
 /**
@@ -107,6 +129,22 @@ function get_fancy_page_post_types(): array {
 }
 
 /**
+ * Check the nonce submitted with the product meta box.
+ *
+ * A function, not a method, so the NonceVerification sniff recognises it (phpcs.xml).
+ *
+ * @since 1.6.0
+ *
+ * @return bool True when the meta box was submitted with a valid nonce.
+ */
+function verify_meta_box_nonce(): bool {
+	// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitised on the same line.
+	$nonce = isset( $_POST[ NONCE_META_BOX_FIELD ] ) && is_string( $_POST[ NONCE_META_BOX_FIELD ] ) ? sanitize_text_field( wp_unslash( $_POST[ NONCE_META_BOX_FIELD ] ) ) : '';
+
+	return '' !== $nonce && false !== wp_verify_nonce( $nonce, NONCE_META_BOX_ACTION );
+}
+
+/**
  * Log a genuine failure. Always logs, whatever WP_DEBUG says.
  *
  * @since 1.5.0
@@ -114,5 +152,5 @@ function get_fancy_page_post_types(): array {
  * @param string $message Message to log.
  */
 function log_error( string $message ): void {
-	error_log( 'Fancy Product Page: ' . $message ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Errors must reach the server log without WP_DEBUG.
+	error_log( PLUGIN_NAME . ': ' . $message ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Errors must reach the server log without WP_DEBUG.
 }

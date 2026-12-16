@@ -1,0 +1,32 @@
+/**
+ * Product editor: the Fancy Product Page meta box.
+ */
+
+.fancy-product-page-form-row {
+  margin: 1em 0 0;
+}
+
+.fancy-product-page-form-row label {
+  display: block;
+  font-weight: 600;
+}
+
+.fancy-product-page-form-row .fancy-product-page-checkbox-label {
+  font-weight: 400;
+}
+
+.fancy-product-page-checkbox-label input[type='checkbox'] {
+  margin-block: 0;
+  margin-inline: 0 0.4em;
+}
+
+.fancy-product-page-help {
+  display: block;
+  margin-bottom: 0.4em;
+  font-style: italic;
+  color: #646970;
+}
+
+.fancy-product-page-form-row select {
+  max-width: 100%;
+}

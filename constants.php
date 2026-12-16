@@ -12,6 +12,13 @@ namespace Fancy_Product_Page;
 defined( 'ABSPATH' ) || die();
 
 /**
+ * Plugin name, shown untranslated in admin text and log messages.
+ *
+ * @since 1.6.0
+ */
+const PLUGIN_NAME = 'Fancy Product Page';
+
+/**
  * WooCommerce product post type.
  *
  * @since 1.0.0
@@ -58,6 +65,13 @@ const NONCE_META_BOX_FIELD                  = 'fancy_product_page_meta_box_nonce
  * @since 1.0.0
  */
 const STYLE_HANDLE_ADMIN = 'fancy-product-page-admin';
+
+/**
+ * Add-to-cart button shortcode tag. A public contract: it is stored in page content.
+ *
+ * @since 1.6.0
+ */
+const SHORTCODE_ADD_TO_CART_BUTTON = 'add_to_cart_btn';
 
 /**
  * Whether to convert a non-numeric `add-to-cart` request value (a SKU) to a

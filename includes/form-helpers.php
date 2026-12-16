@@ -34,7 +34,7 @@ function get_next_control_id(): string {
 
 	++$control_index;
 
-	return 'fppctx' . $control_index;
+	return 'fancy-product-page-control-' . $control_index;
 }
 
 /**
@@ -53,7 +53,7 @@ function get_checkbox_html( string $field_name, string $label, bool $is_checked 
 	$control_id = get_next_control_id();
 
 	$html = sprintf(
-		'<label class="pp-checkbox-label" for="%s"><input type="checkbox" id="%s" name="%s" value="1" class="%s" %s />%s</label>',
+		'<label class="fancy-product-page-checkbox-label" for="%s"><input type="checkbox" id="%s" name="%s" value="1" class="%s" %s />%s</label>',
 		esc_attr( $control_id ),
 		esc_attr( $control_id ),
 		esc_attr( $field_name ),
@@ -63,7 +63,7 @@ function get_checkbox_html( string $field_name, string $label, bool $is_checked 
 	);
 
 	if ( '' !== $help_text ) {
-		$html .= sprintf( '<span class="pp-help">%s</span>', esc_html( $help_text ) );
+		$html .= sprintf( '<span class="fancy-product-page-help">%s</span>', esc_html( $help_text ) );
 	}
 
 	return $html;
@@ -85,7 +85,7 @@ function get_checkbox_html( string $field_name, string $label, bool $is_checked 
 function get_select_list_html( string $field_name, string $label, array $values, string $current_value = '', string $help_text = '', string $additional_classes = '' ): string {
 	$control_id = get_next_control_id();
 
-	$html  = sprintf( '<label for="%s">%s</label><span class="pp-help">%s</span>', esc_attr( $control_id ), esc_html( $label ), esc_html( $help_text ) );
+	$html  = sprintf( '<label for="%s">%s</label><span class="fancy-product-page-help">%s</span>', esc_attr( $control_id ), esc_html( $label ), esc_html( $help_text ) );
 	$html .= sprintf( '<select id="%s" name="%s" class="%s">', esc_attr( $control_id ), esc_attr( $field_name ), esc_attr( $additional_classes ) );
 
 	foreach ( $values as $value_key => $value_label ) {

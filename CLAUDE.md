@@ -5,6 +5,12 @@ Repository: public
 Follows the **headwall-wp-plugin** skill. Load it before working on this plugin; this file holds
 only what is specific to Fancy Product Page.
 
+## Project tracking
+
+This repo is tracked in HISP Projects, project 46. Use the `hisp-projects` skill: read the
+bundle at the start of a session, keep items ticked as work lands, and edit planning pages in
+HISP rather than in files. `dev-notes/` holds only the test harness and the archived notes.
+
 ## Project Overview
 
 Lets a WooCommerce product use an ordinary Page or Post as its front end. The plugin rewrites
@@ -13,23 +19,28 @@ schema.org JSON-LD onto the page, and makes `?add-to-cart=<SKU>` and the `[add_t
 shortcode work for building the page.
 
 - **Namespace:** `Fancy_Product_Page` · **Text domain:** `fancy-product-page` · **Prefixes:** `fancy_product_page_` (hooks, updater cache), `FANCY_PRODUCT_PAGE_` (constants). `PP_FPP_*` constants and the `$pp_fpp_plugin` global are 1.x names kept for compatibility
-- **PHP / WordPress floor:** 8.2 / 6.2. **WooCommerce:** 6.0+, `Requires Plugins: woocommerce`
+- **PHP / WordPress floor:** 8.2 / 6.2. Below the skill's WordPress default because released versions support 6.2 and raising a floor is a breaking change: raise it in 2.0.0. **WooCommerce:** 6.0+, `Requires Plugins: woocommerce`
 - **No build system, no settings, no stored options, no WP-CLI commands.** Configuration is per product, in post meta
 
 ## Request Flow
+
+`Plugin::run()` registers the text domain, the WooCommerce compatibility declaration and the
+shortcode, then `Plugin::boot()` on `plugins_loaded` registers everything below. Without
+WooCommerce, `boot()` registers only an admin notice. The shortcode is registered either way, so
+its tag never shows as text.
 
 - `post_type_link` → `Plugin::override_product_permalink()`: a product with a fancy page links
   to the page
 - `template_redirect` → `maybe_redirect_to_fancy_page()`: a request for the product's own URL
   301s to the page (`wp_redirect()`, not `wp_safe_redirect()`, so domain-mapped sites work)
-- `wp` → `late_init()`: on a singular page of an eligible type, find the product whose
-  `_fancy_product_page` meta is this page and call
-  `WC()->structured_data->generate_product_data()`, unless the product opted out;
+- `wp` → `late_init()`: on a singular page of an eligible type, find the newest product whose
+  `_fancy_product_page` meta is this page, that hasn't opted out and has no password, and call
+  `WC()->structured_data->generate_product_data()`;
   `woocommerce_structured_data_type_for_page` then adds `product`
 - `wp_loaded` (19, before WooCommerce at 20) → `add_to_cart_action()`: a non-numeric
   `add-to-cart` value is looked up as a SKU and replaced with the product ID
-- `admin_init` → `Product_Meta_Box` (`add_meta_boxes_product`, `save_post_product`) and the
-  `Admin_Hooks` stylesheet
+- `add_meta_boxes_product`, `save_post_product` → `Product_Meta_Box`; `admin_enqueue_scripts` →
+  `Admin_Hooks`, the meta box stylesheet
 
 Every lookup goes through `get_fancy_product_page_id()`, which returns 0 unless the product
 exists, the mapped post is one of `get_fancy_page_post_types()`, and it is **published**.
@@ -41,14 +52,15 @@ exists, the mapped post is one of `get_fancy_page_post_types()`, and it is **pub
 | `fancy-product-page.php` | Header, constants and their deprecated `PP_FPP_*` aliases, requires, updater, run |
 | `constants.php` | Meta keys, field and nonce names, meta box ID, style handle, redirect code, updater repo |
 | `functions.php` | `has_fancy_product_page()`, global namespace |
-| `functions-private.php` | `get_fancy_product_page_id()`, `get_fancy_page_post_types()` (static memo), `is_fancy_page_product_schema_suppressed()`, `log_error()` |
-| `includes/class-plugin.php` | Hooks and the front-end behaviour |
+| `functions-private.php` | `get_fancy_product_page_id()`, `get_fancy_page_post_types()` (static memo), `is_fancy_page_product_schema_suppressed()`, `is_product_purchasable()`, `verify_meta_box_nonce()` (declared in `phpcs.xml`), `log_error()` |
+| `includes/class-plugin.php` | Every hook (`run()`, `boot()`), lazy getters and the front-end behaviour |
 | `includes/class-product-meta-box.php` | Meta box render, save and save checks |
 | `includes/class-admin-hooks.php` | Meta box stylesheet, for `edit_products` |
 | `includes/form-helpers.php` | `is_woocommerce_available()`, `get_select_list_html()`, `get_checkbox_html()` (declared auto-escaped in `phpcs.xml`) |
 | `includes/shortcode-add-to-cart-button.php` | `[add_to_cart_btn id sku qty]` |
 | `includes/class-github-updater.php` | Copied from Quick 2FA; change only `namespace` and `@package` |
-| `views/product-meta-box.php` | The meta box markup |
+| `views/product-meta-box.php` | The meta box markup. The current choice is always listed, whatever its status, or a save would clear it |
+| `assets/css/product-meta-box.css` | The meta box styles |
 
 ## Data Storage
 
@@ -104,14 +116,13 @@ Follow the skill's `release.md` (public). The updater's repository is `UPDATER_G
 
 `docs/` (tracked, public):
 
-- `docs/usage.md`, `docs/shortcode.md`: site administrators
+- `docs/getting-started.md`, `docs/usage.md`, `docs/shortcode.md`: site administrators
 - `docs/developers/architecture.md`, `docs/developers/hooks-and-filters.md`: developers
 
 `dev-notes/` (private, untracked):
 
-- `dev-notes/00-project-tracker.md`: milestones and roadmap
-- `dev-notes/01-snag-list.md`: small deferred defects
 - `dev-notes/testing/`: the harness
+- `dev-notes/archive/`: the tracker and snag list from before HISP; don't update them
 
 <!-- wp-translate:begin v=1.2.0 hash=562171e8e3562ab27909d7894626c32c46519921f9c7784bb699f12b25f7b701 -->
 ## Translating this plugin (wp-translate conventions)

@@ -9,6 +9,38 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **Saving a product while its fancy page was unpublished cleared the choice of page.** The dropdown listed only published pages, so a page in draft, private or the bin dropped out of it and the next save stored "Standard WooCommerce product page". The current choice now stays in the list, with its status beside it.
+- **A password-protected product's description appeared in its fancy page's structured data**, readable without the password. Password-protected products no longer write structured data. Introduced in 1.0.0.
+- **`[add_to_cart_btn]` showed the price of draft and private products** to everyone, with a button that couldn't work. It now outputs nothing unless the visitor can buy the product. Introduced in 1.0.0.
+- A product with no price got a button reading 0.00. It now gets none. Introduced in 1.0.0.
+- When several products share a page and the newest had opted out of structured data, the page got none. The newest product that hasn't opted out is now used. Introduced in 1.3.0.
+- With `product` added through `fancy_product_page_post_types`, products mapped to themselves or to each other caused endless recursion. Introduced in 1.0.0.
+- On sites using plain permalinks, the `[add_to_cart_btn]` link led to the home page. Introduced in 1.0.0.
+- Previewing a product with a fancy page showed the fancy page. Introduced in 1.4.0.
+- When another plugin cancelled the redirect to the fancy page, visitors got a blank page. Introduced in 1.4.0.
+- `[add_to_cart_btn sku="0"]` didn't find the product. Introduced in 1.0.0.
+- An automatic update could install a release that needs a newer WordPress than the site has. The updater now reads each release's requirements and refuses it.
+- Switching updates off with `fancy_product_page_updater_enabled` left an update that was already on offer in place, so it could still be installed. It is now withdrawn.
+
+### Changed
+
+- Update checks no longer tell GitHub the site's address: they send a plain `WordPress` user agent.
+- The plugin's WooCommerce hooks are registered on `plugins_loaded`, and only when WooCommerce is active. Without it, administrators see a notice.
+- The meta box's CSS classes start with `fancy-product-page-`, in place of `pp-`, and its stylesheet is now `assets/css/product-meta-box.css`. The `fancy-product-page-admin` handle is unchanged.
+- The release workflow pins its third-party actions to full commit SHAs, and accepts only numeric `vX.Y.Z` tags.
+- `README.md` is now an introduction and an index. Requirements, installing and updating moved to `docs/getting-started.md`.
+
+### Added
+
+- `Plugin::get_product_meta_box()` and `Plugin::get_admin_hooks()`.
+- `AGENTS.md`, the brief for code-analysis agents.
+
+### Removed
+
+- `Plugin::admin_init()` and `Product_Meta_Box::is_saving_meta_box()`, both internal. Creating a `Product_Meta_Box` no longer registers its hooks.
+
 ## [1.5.0] - 2026-11-12
 
 **Requires PHP 8.2 and WordPress 6.2** (from 8.0 and 6.0). Sites below these stop being offered updates.

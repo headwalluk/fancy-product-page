@@ -43,7 +43,7 @@ class Admin_Hooks {
 		if ( $are_assets_required ) {
 			wp_enqueue_style(
 				STYLE_HANDLE_ADMIN,
-				FANCY_PRODUCT_PAGE_URL . 'assets/fpp-admin.css',
+				FANCY_PRODUCT_PAGE_URL . 'assets/css/product-meta-box.css',
 				array(),
 				FANCY_PRODUCT_PAGE_VERSION
 			);

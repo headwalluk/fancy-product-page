@@ -24,11 +24,16 @@ There is no autoloader and no build step. Assets are plain CSS.
 
 ## Where hooks are registered
 
-`Plugin::run()` (`includes/class-plugin.php`) registers the plugin's own behaviour; the callbacks live in the same class. Three components register their own hooks instead:
+All in `includes/class-plugin.php`:
 
-- `Product_Meta_Box`: `add_meta_boxes_product` and `save_post_product`, from its constructor. `Plugin::admin_init()` creates it, and the `Admin_Hooks` stylesheet loader
-- `Github_Updater`: the plugin-update hooks, from its constructor
-- The shortcode file: `add_shortcode( 'add_to_cart_btn', … )` when it is loaded
+- `Plugin::run()`, when the plugin loads: the text domain, the WooCommerce compatibility declaration, the shortcode, and `boot()` on `plugins_loaded`
+- `Plugin::boot()`: everything else. If WooCommerce isn't active it registers only an admin notice
+
+The shortcode is registered even without WooCommerce, when it outputs nothing; an unregistered tag would show as text on the page.
+
+`Plugin` creates the other objects on first use: `get_product_meta_box()` and `get_admin_hooks()`. They hold callbacks and register nothing themselves.
+
+The one exception is `Github_Updater`, which registers the plugin-update hooks in its constructor, because the same file is shared between plugins.
 
 ## Files
 
@@ -37,7 +42,8 @@ fancy-product-page.php            header, constants, requires, updater, run
 constants.php                     meta keys, field and nonce names, style handle, updater repo
 functions.php                     global, theme-facing: has_fancy_product_page()
 functions-private.php             get_fancy_product_page_id(), get_fancy_page_post_types(),
-                                  is_fancy_page_product_schema_suppressed(), log_error()
+                                  is_fancy_page_product_schema_suppressed(), verify_meta_box_nonce(),
+                                  log_error()
 includes/class-plugin.php         Plugin: hooks, permalinks, redirect, structured data, SKU add-to-cart
 includes/class-product-meta-box.php  Product_Meta_Box: render, save, save checks
 includes/class-admin-hooks.php    Admin_Hooks: the meta box stylesheet
@@ -45,6 +51,7 @@ includes/form-helpers.php         is_woocommerce_available(), get_select_list_ht
 includes/shortcode-add-to-cart-button.php  [add_to_cart_btn]
 includes/class-github-updater.php Github_Updater, copied from Quick 2FA
 views/product-meta-box.php        the meta box markup
+assets/css/product-meta-box.css   the meta box styles
 uninstall.php                     deletes the updater cache
 ```
 
@@ -52,7 +59,7 @@ uninstall.php                     deletes the updater cache
 
 `Github_Updater` is a verbatim copy of the portable updater maintained in the Quick 2FA plugin; only its `namespace` and `@package` lines differ. Fix it there first, then copy it across; never edit it here alone.
 
-It reads the latest GitHub release, offers it through the WordPress update transient when it is newer than the version in the plugin header, and fills the "View details" modal. A successful lookup is cached for 12 hours (`fancy_product_page_github_release`); a failed one backs off for an hour (`fancy_product_page_github_failed`). To force a fresh check:
+It reads the latest GitHub release, and the released plugin header for its PHP and WordPress requirements. It offers the release through the WordPress update transient when it is newer than the version in the plugin header, fills the "View details" modal, and refuses a background auto-update the site is too old for. A successful lookup is cached for 12 hours (`fancy_product_page_github_release`); a failed one backs off for an hour (`fancy_product_page_github_failed`). To force a fresh check:
 
 ```bash
 wp eval 'Fancy_Product_Page\Github_Updater::delete_cache( "fancy-product-page" );'
@@ -70,13 +77,13 @@ Two post-meta keys are stored on a `product` post.
 
 ## Request flows
 
-**Admin — choosing a page:** `Product_Meta_Box` registers a meta box on the `product` editor. `views/product-meta-box.php` renders a `<select>` (via `get_select_list_html()`) listing the published pages/posts of the eligible types, and the structured-data checkbox. On save, `Product_Meta_Box::is_saving_meta_box()` checks the nonce, post type, the user's `edit_post` capability, and that it isn't an autosave or revision; the chosen ID is then written to the meta key, or the meta is deleted when "Standard WooCommerce product page" (0) is selected.
+**Admin — choosing a page:** `Product_Meta_Box` renders a meta box on the `product` editor. `views/product-meta-box.php` renders a `<select>` (via `get_select_list_html()`) listing the published pages/posts of the eligible types (plus the current choice, whatever its status, so that saving the product doesn't clear it), and the structured-data checkbox. On save, `verify_meta_box_nonce()` checks the nonce, and `Product_Meta_Box` checks the post type, the user's `edit_post` capability, and that it isn't an autosave or revision; the chosen ID is then written to the meta key, or the meta is deleted when "Standard WooCommerce product page" (0) is selected.
 
 **Front end — links:** the `post_type_link` filter rewrites every product permalink to its fancy page, so the whole site links to the page. Only a published fancy page counts: if the page is moved to draft, made private or trashed, the product's links and its own URL go back to the standard product page.
 
-**Front end — the product's own URL:** on `template_redirect`, a request for a product that has a fancy page is 301-redirected (`REDIRECT_HTTP_CODE`) to that page. This catches direct hits and crawls that the permalink filter cannot.
+**Front end — the product's own URL:** on `template_redirect`, a request for a product that has a fancy page is 301-redirected (`REDIRECT_HTTP_CODE`) to that page, unless it is a preview or a `wp_redirect` filter cancels it. This catches direct hits and crawls that the permalink filter cannot.
 
-**Front end — the fancy page itself:** on `wp`, if the current request is singular and its post type is one of `get_fancy_page_post_types()`, the plugin finds the owning product and calls `WC()->structured_data->generate_product_data()`; the `woocommerce_structured_data_type_for_page` filter then adds `product` to the page's structured-data types so the JSON-LD is emitted. Both halves are skipped when the product has opted out via `META_SUPPRESS_FANCY_PAGE_PRODUCT_SCHEMA`.
+**Front end — the fancy page itself:** on `wp`, if the current request is singular and its post type is one of `get_fancy_page_post_types()`, the plugin finds the newest published product mapped to it that hasn't opted out and isn't password-protected, and calls `WC()->structured_data->generate_product_data()`; the `woocommerce_structured_data_type_for_page` filter then adds `product` to the page's structured-data types so the JSON-LD is emitted. Both halves are skipped when no product qualifies.
 
 **Front end — cart:** on `wp_loaded` (priority 19, before WooCommerce's handler at 20), a non-numeric `add-to-cart` request value is resolved from SKU to product ID.
 
@@ -84,6 +91,6 @@ Two post-meta keys are stored on a `product` post.
 
 The plugin follows Headwall's shared WordPress plugin conventions. What is specific to this plugin is in [CLAUDE.md](../../CLAUDE.md).
 
-- Register hooks in `Plugin::run()`; implement callbacks in the relevant class
+- Register hooks in `Plugin::run()` or `Plugin::boot()`; implement callbacks in the relevant class
 - Keep magic strings in `constants.php`
 - Theme-facing helpers go in the global namespace (`functions.php`); internals stay namespaced

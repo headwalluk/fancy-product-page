@@ -27,7 +27,7 @@ class Plugin {
 	 * @since 1.5.0
 	 * @var ?Plugin
 	 */
-	private static $instance = null;
+	private static ?Plugin $instance = null;
 
 	/**
 	 * Product whose structured data was generated for the current fancy page, or 0.
@@ -38,12 +38,20 @@ class Plugin {
 	private int $page_product_id = 0;
 
 	/**
-	 * Admin asset hooks, created on admin_init.
+	 * Admin stylesheet loader; created on first use by get_admin_hooks().
 	 *
 	 * @since 1.0.0
 	 * @var ?Admin_Hooks
 	 */
 	private ?Admin_Hooks $admin_hooks = null;
+
+	/**
+	 * Product meta box; created on first use by get_product_meta_box().
+	 *
+	 * @since 1.6.0
+	 * @var ?Product_Meta_Box
+	 */
+	private ?Product_Meta_Box $product_meta_box = null;
 
 	/**
 	 * Get single instance of the class.
@@ -60,25 +68,94 @@ class Plugin {
 	}
 
 	/**
-	 * Register all WordPress and WooCommerce hooks.
+	 * Get the admin stylesheet loader, creating it on first use.
+	 *
+	 * @since 1.6.0
+	 * @return Admin_Hooks
+	 */
+	public function get_admin_hooks(): Admin_Hooks {
+		if ( null === $this->admin_hooks ) {
+			$this->admin_hooks = new Admin_Hooks();
+		}
+
+		return $this->admin_hooks;
+	}
+
+	/**
+	 * Get the product meta box, creating it on first use.
+	 *
+	 * @since 1.6.0
+	 * @return Product_Meta_Box
+	 */
+	public function get_product_meta_box(): Product_Meta_Box {
+		if ( null === $this->product_meta_box ) {
+			$this->product_meta_box = new Product_Meta_Box();
+		}
+
+		return $this->product_meta_box;
+	}
+
+	/**
+	 * Register the hooks that don't need WooCommerce, and boot the rest on plugins_loaded.
 	 *
 	 * @since 1.0.0
 	 */
 	public function run(): void {
 		add_action( 'init', array( $this, 'load_textdomain' ) );
 		add_action( 'before_woocommerce_init', array( $this, 'declare_woocommerce_compatibility' ) );
+		add_action( 'plugins_loaded', array( $this, 'boot' ) );
 
-		add_filter( 'post_type_link', array( $this, 'override_product_permalink' ), 10, 2 );
-		add_action( 'template_redirect', array( $this, 'maybe_redirect_to_fancy_page' ) );
+		// Registered without WooCommerce too: it then outputs nothing, where an unregistered tag would show as text.
+		add_shortcode( SHORTCODE_ADD_TO_CART_BUTTON, __NAMESPACE__ . '\do_shortcode_add_to_cart_btn' );
+	}
 
-		add_action( 'admin_init', array( $this, 'admin_init' ) );
-		add_action( 'wp', array( $this, 'late_init' ) );
+	/**
+	 * Register the product hooks, or only an admin notice when WooCommerce isn't active.
+	 *
+	 * @since 1.6.0
+	 */
+	public function boot(): void {
+		if ( ! class_exists( 'WooCommerce' ) ) {
+			add_action( 'admin_notices', array( $this, 'render_woocommerce_missing_notice' ) );
+		} else {
+			// Links to the product, and requests for its own URL, go to the fancy page.
+			add_filter( 'post_type_link', array( $this, 'override_product_permalink' ), 10, 2 );
+			add_action( 'template_redirect', array( $this, 'maybe_redirect_to_fancy_page' ) );
 
-		if ( CONVERT_ADD_TO_CART_SKU_TO_ID ) {
-			add_action( 'wp_loaded', array( $this, 'add_to_cart_action' ), 19 );
+			// Product structured data on the fancy page.
+			add_action( 'wp', array( $this, 'late_init' ) );
+			add_filter( 'woocommerce_structured_data_type_for_page', array( $this, 'structured_data_types_for_page' ) );
+
+			// Add to cart by SKU, before WooCommerce's own handler at 20.
+			if ( CONVERT_ADD_TO_CART_SKU_TO_ID ) {
+				add_action( 'wp_loaded', array( $this, 'add_to_cart_action' ), 19 );
+			}
+
+			// Product editor: the meta box, its save handler and its stylesheet.
+			add_action( 'add_meta_boxes_' . POST_TYPE_PRODUCT, array( $this->get_product_meta_box(), 'register_meta_box' ) );
+			add_action( 'save_post_' . POST_TYPE_PRODUCT, array( $this->get_product_meta_box(), 'save' ), 10, 2 );
+			add_action( 'admin_enqueue_scripts', array( $this->get_admin_hooks(), 'admin_enqueue_scripts' ) );
 		}
+	}
 
-		add_filter( 'woocommerce_structured_data_type_for_page', array( $this, 'structured_data_types_for_page' ), 10, 1 );
+	/**
+	 * Tell administrators that WooCommerce is missing.
+	 *
+	 * @since 1.6.0
+	 */
+	public function render_woocommerce_missing_notice(): void {
+		if ( current_user_can( 'activate_plugins' ) ) {
+			printf(
+				'<div class="notice notice-error"><p>%s</p></div>',
+				esc_html(
+					sprintf(
+						/* translators: %s is the plugin name */
+						__( '%s needs WooCommerce. Install and activate WooCommerce to use it.', 'fancy-product-page' ),
+						PLUGIN_NAME
+					)
+				)
+			);
+		}
 	}
 
 	/**
@@ -105,18 +182,6 @@ class Plugin {
 	}
 
 	/**
-	 * Register the admin stylesheet hook and the product meta box.
-	 *
-	 * @since 1.0.0
-	 */
-	public function admin_init(): void {
-		$this->admin_hooks = new Admin_Hooks();
-		add_action( 'admin_enqueue_scripts', array( $this->admin_hooks, 'admin_enqueue_scripts' ), 10, 1 );
-
-		new Product_Meta_Box();
-	}
-
-	/**
 	 * Convert a non-numeric `add-to-cart` request value (a SKU) to a product ID.
 	 *
 	 * Runs on wp_loaded at priority 19, before WooCommerce's own handler at 20,
@@ -130,8 +195,6 @@ class Plugin {
 
 		if ( '' === $sku || is_numeric( $sku ) ) {
 			// No add-to-cart request, or already a product ID.
-		} elseif ( ! function_exists( 'wc_get_product_id_by_sku' ) ) {
-			// WooCommerce is not active.
 		} else {
 			$product_id = (int) wc_get_product_id_by_sku( $sku );
 
@@ -144,25 +207,23 @@ class Plugin {
 	/**
 	 * On a fancy page, generate WooCommerce structured data for its product.
 	 *
-	 * Records the product for structured_data_types_for_page(). Does nothing when
-	 * the product has opted out of the schema.
+	 * Uses the newest product mapped to the page that hasn't opted out, and records
+	 * it for structured_data_types_for_page().
 	 *
 	 * @since 1.0.0
 	 */
 	public function late_init(): void {
-		if ( ! is_woocommerce_available() ) {
-			// WooCommerce is not active; Requires Plugins normally prevents this.
-		} elseif ( ! is_singular( get_fancy_page_post_types() ) ) {
-			// Not a page that can be a fancy product page.
-		} else {
+		if ( is_singular( get_fancy_page_post_types() ) ) {
 			$product_ids = get_posts(
 				array(
-					'post_type'   => POST_TYPE_PRODUCT,
-					'post_status' => 'publish',
-					'numberposts' => 1,
-					'fields'      => 'ids',
-					// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- The product is found by its fancy-page meta; one row, singular pages only.
-					'meta_query'  => array(
+					'post_type'    => POST_TYPE_PRODUCT,
+					'post_status'  => 'publish',
+					// The schema would publish a password-protected product's description.
+					'has_password' => false,
+					'numberposts'  => -1,
+					'fields'       => 'ids',
+					// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Products are found by their fancy-page meta; few rows, singular pages only.
+					'meta_query'   => array(
 						array(
 							'key'     => META_FANCY_PRODUCT_PAGE_ID,
 							'value'   => get_the_ID(),
@@ -172,8 +233,15 @@ class Plugin {
 				)
 			);
 
-			$product_id = empty( $product_ids ) ? 0 : (int) $product_ids[0];
-			$product    = ( $product_id > 0 && ! is_fancy_page_product_schema_suppressed( $product_id ) ) ? wc_get_product( $product_id ) : null;
+			$product_id = 0;
+			foreach ( $product_ids as $mapped_product_id ) {
+				if ( ! is_fancy_page_product_schema_suppressed( (int) $mapped_product_id ) ) {
+					$product_id = (int) $mapped_product_id;
+					break;
+				}
+			}
+
+			$product = $product_id > 0 ? wc_get_product( $product_id ) : null;
 
 			if ( $product instanceof \WC_Product && isset( WC()->structured_data ) ) {
 				WC()->structured_data->generate_product_data( $product );
@@ -245,17 +313,21 @@ class Plugin {
 	}
 
 	/**
-	 * Redirect a request for the product's own URL to its fancy page.
+	 * Redirect a request for the product's own URL to its fancy page, except a preview.
 	 *
 	 * @since 1.0.0
 	 */
 	public function maybe_redirect_to_fancy_page(): void {
-		$fancy_product_page_permalink = $this->get_product_fancy_page_permalink();
+		$fancy_product_page_permalink = is_preview() ? null : $this->get_product_fancy_page_permalink();
 
 		if ( null !== $fancy_product_page_permalink ) {
 			// phpcs:ignore WordPress.Security.SafeRedirect.wp_redirect_wp_redirect -- Target is this site's own permalink; wp_safe_redirect() would break domain-mapped sites.
-			wp_redirect( $fancy_product_page_permalink, REDIRECT_HTTP_CODE );
-			exit();
+			$is_redirected = wp_redirect( $fancy_product_page_permalink, REDIRECT_HTTP_CODE );
+
+			// False when a wp_redirect filter cancelled it; the product's own page then loads.
+			if ( $is_redirected ) {
+				exit();
+			}
 		}
 	}
 
