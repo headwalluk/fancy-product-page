@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-16
+
 ### Fixed
 
 - **Saving a product while its fancy page was unpublished cleared the choice of page.** The dropdown listed only published pages, so a page in draft, private or the bin dropped out of it and the next save stored "Standard WooCommerce product page". The current choice now stays in the list, with its status beside it.
@@ -26,6 +28,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The meta box's page dropdown is now a searchable WooCommerce select, for sites with a lot of pages and posts.
 - Update checks no longer tell GitHub the site's address: they send a plain `WordPress` user agent.
 - The plugin's WooCommerce hooks are registered on `plugins_loaded`, and only when WooCommerce is active. Without it, administrators see a notice.
 - The meta box's CSS classes start with `fancy-product-page-`, in place of `pp-`, and its stylesheet is now `assets/css/product-meta-box.css`. The `fancy-product-page-admin` handle is unchanged.
@@ -40,6 +43,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Removed
 
 - `Plugin::admin_init()` and `Product_Meta_Box::is_saving_meta_box()`, both internal. Creating a `Product_Meta_Box` no longer registers its hooks.
+
+---
 
 ## [1.5.0] - 2026-11-12
 

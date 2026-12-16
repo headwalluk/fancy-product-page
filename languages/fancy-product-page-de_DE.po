@@ -1,76 +1,82 @@
 msgid ""
 msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: de_DE\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-16T13:44:15+00:00\n"
+"POT-Creation-Date: 2026-06-10T10:30:56+00:00\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Fancy Product Page 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/fancy-product-page\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-06-10T10:30:56+00:00\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Language: de_DE\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: fancy-product-page\n"
+"X-Generator: WP-CLI 2.12.0\n"
 
 #. Plugin Name of the plugin
-#: fancy-product-page.php
+#: fancy-product-page.php:3
 msgid "Fancy Product Page"
 msgstr "Fancy Product Page"
 
+#. Plugin URI of the plugin
+#: fancy-product-page.php:4
+msgid "https://headwall-hosting.com/plugins/fancy-product-page/"
+msgstr "https://headwall-hosting.com/plugins/fancy-product-page/"
+
 #. Description of the plugin
-#: fancy-product-page.php
+#: fancy-product-page.php:5
 msgid "Display a WooCommerce product using an ordinary WordPress Page or Post in place of the default single-product template."
 msgstr "Zeige ein WooCommerce-Produkt mithilfe einer gewöhnlichen WordPress-Seite oder eines Beitrags anstelle der standardmäßigen Einzelproduktvorlage an."
 
-#: includes/shortcode-add-to-cart-button.php:77
+#. Author of the plugin
+#: fancy-product-page.php:10
+msgid "Paul Faulkner"
+msgstr "Paul Faulkner"
+
+#. Author URI of the plugin
+#: fancy-product-page.php:11
+msgid "https://headwall-hosting.com/a-web-guys-blog/"
+msgstr "https://headwall-hosting.com/a-web-guys-blog/"
+
+#. translators: %s is the plugin name
+#: includes/class-plugin.php:153
+#, php-format
+msgid "%s needs WooCommerce. Install and activate WooCommerce to use it."
+msgstr "%s benötigt WooCommerce. Installieren und aktivieren Sie WooCommerce, um es nutzen zu können."
+
+#: includes/shortcode-add-to-cart-button.php:79
 msgid "Failed to determine the product"
 msgstr "Das Produkt konnte nicht ermittelt werden"
 
-#. Author of the plugin
-#: fancy-product-page.php
-msgid "Paul Faulkner"
-msgstr "Paul Faulkner"
+#: includes/shortcode-add-to-cart-button.php:100
+msgctxt "verb; button label on a shop button"
+msgid "Add to cart"
+msgstr "In den Warenkorb"
 
 #: views/product-meta-box.php:22
 msgctxt "dropdown option; use no fancy page"
 msgid "Standard WooCommerce product page"
 msgstr "Standard-WooCommerce-Produktseite"
 
-#: views/product-meta-box.php:38
+#: views/product-meta-box.php:46
 msgctxt "placeholder for a page/post with an empty title"
 msgid "No title"
 msgstr "Kein Titel"
 
-#: views/product-meta-box.php:51
+#: views/product-meta-box.php:61
 msgctxt "meta box field label; the page that replaces this product page"
 msgid "Fancy product page"
 msgstr "Ausgefallene Produktseite"
 
-#: views/product-meta-box.php:54
+#: views/product-meta-box.php:64
 msgid "Choose the page or post to use for this product in the frontend."
 msgstr "Wählen Sie die Seite oder den Beitrag aus, die bzw. der im Frontend für dieses Produkt verwendet werden soll."
 
-#: views/product-meta-box.php:64
+#: views/product-meta-box.php:75
 msgid "Write the structured data to the fancy product page?"
 msgstr "Die strukturierten Daten auf die ansprechende Produktseite schreiben?"
 
-#: views/product-meta-box.php:66
+#: views/product-meta-box.php:77
 msgid "Leave this checked unless something else on the page (an SEO plugin, or hand-written markup) already outputs product schema.org data."
 msgstr "Lassen Sie dieses Kontrollkästchen aktiviert, es sei denn, etwas anderes auf der Seite (ein SEO-Plugin oder manuell erstellter Markup-Code) gibt bereits Schema.org-Daten für Produkte aus."
-
-#: includes/shortcode-add-to-cart-button.php:83
-msgctxt "verb; button label on a shop button"
-msgid "Add to cart"
-msgstr "In den Warenkorb"
-
-#. Plugin URI of the plugin
-#: fancy-product-page.php
-msgid "https://headwall-hosting.com/plugins/fancy-product-page/"
-msgstr "https://headwall-hosting.com/plugins/fancy-product-page/"
-
-#. Author URI of the plugin
-#: fancy-product-page.php
-msgid "https://headwall-hosting.com/a-web-guys-blog/"
-msgstr "https://headwall-hosting.com/a-web-guys-blog/"

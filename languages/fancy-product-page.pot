@@ -2,48 +2,54 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Fancy Product Page 1.4.1\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/fancy-product-page\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-12T13:18:34+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"POT-Creation-Date: 2026-12-16T13:44:15+00:00\n"
+"Project-Id-Version: Fancy Product Page 1.6.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/fancy-product-page\n"
 "X-Domain: fancy-product-page\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: fancy-product-page.php
+#: fancy-product-page.php:3
 msgid "Fancy Product Page"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: fancy-product-page.php
+#: fancy-product-page.php:4
 msgid "https://headwall-hosting.com/plugins/fancy-product-page/"
 msgstr ""
 
 #. Description of the plugin
-#: fancy-product-page.php
+#: fancy-product-page.php:5
 msgid "Display a WooCommerce product using an ordinary WordPress Page or Post in place of the default single-product template."
 msgstr ""
 
 #. Author of the plugin
-#: fancy-product-page.php
+#: fancy-product-page.php:10
 msgid "Paul Faulkner"
 msgstr ""
 
 #. Author URI of the plugin
-#: fancy-product-page.php
+#: fancy-product-page.php:11
 msgid "https://headwall-hosting.com/a-web-guys-blog/"
 msgstr ""
 
-#: includes/shortcode-add-to-cart-button.php:77
+#. translators: %s is the plugin name
+#: includes/class-plugin.php:153
+#, php-format
+msgid "%s needs WooCommerce. Install and activate WooCommerce to use it."
+msgstr ""
+
+#: includes/shortcode-add-to-cart-button.php:79
 msgid "Failed to determine the product"
 msgstr ""
 
-#: includes/shortcode-add-to-cart-button.php:83
+#: includes/shortcode-add-to-cart-button.php:100
 msgctxt "verb; button label on a shop button"
 msgid "Add to cart"
 msgstr ""
@@ -53,24 +59,24 @@ msgctxt "dropdown option; use no fancy page"
 msgid "Standard WooCommerce product page"
 msgstr ""
 
-#: views/product-meta-box.php:38
+#: views/product-meta-box.php:46
 msgctxt "placeholder for a page/post with an empty title"
 msgid "No title"
 msgstr ""
 
-#: views/product-meta-box.php:51
+#: views/product-meta-box.php:61
 msgctxt "meta box field label; the page that replaces this product page"
 msgid "Fancy product page"
 msgstr ""
 
-#: views/product-meta-box.php:54
+#: views/product-meta-box.php:64
 msgid "Choose the page or post to use for this product in the frontend."
 msgstr ""
 
-#: views/product-meta-box.php:64
+#: views/product-meta-box.php:75
 msgid "Write the structured data to the fancy product page?"
 msgstr ""
 
-#: views/product-meta-box.php:66
+#: views/product-meta-box.php:77
 msgid "Leave this checked unless something else on the page (an SEO plugin, or hand-written markup) already outputs product schema.org data."
 msgstr ""
