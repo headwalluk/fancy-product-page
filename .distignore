@@ -9,6 +9,7 @@
 
 # Development notes (internal — not for end users)
 dev-notes
+code-analysis
 docs
 
 # Build / dependency manifests
@@ -28,6 +29,10 @@ phpcs.xml.dist
 .phpcs.xml.dist
 .editorconfig
 .projectile
+.eslintrc
+.eslintrc.json
+.prettierrc
+.prettierrc.json
 
 # IDE / OS metadata
 .vscode
@@ -43,4 +48,6 @@ README.md
 CHANGELOG.md
 SECURITY.md
 CLAUDE.md
+AGENTS.md
 .claude
+.hisp

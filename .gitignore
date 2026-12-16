@@ -1,5 +1,6 @@
 # Dependencies
 /vendor/
+composer.lock
 /node_modules/
 
 # IDE & Editor Files
@@ -16,6 +17,7 @@ Thumbs.db
 # Build & Compiled Files
 /build/
 /dist/
+*.map
 
 # Logs
 *.log
@@ -24,6 +26,7 @@ npm-debug.log*
 # Environment & Config
 .env
 .env.local
+wp-config.php
 wp-config-local.php
 
 # Temporary Files
@@ -39,9 +42,19 @@ wp-config-local.php
 # Claude Code per-machine settings
 .claude/settings.local.json
 
-# Emacs Projectile project marker
+# Emacs: Projectile project marker, backup, lock and auto-save files
 .projectile
+*~
+.#*
+\#*#
 
 # Private development notes. Untracked while the repository is public on GitHub.
 # Backed up with the dev site, and blocked from remote access by dev-notes/.htaccess.
 dev-notes/
+
+# Local working copies of the HISP project pages.
+.hisp/
+
+# External code-analysis results, written by OpenAI Codex. Never published: a report
+# may describe an unfixed vulnerability. Blocked by code-analysis/.htaccess.
+code-analysis/

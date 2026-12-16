@@ -13,15 +13,24 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # Third-party actions are pinned to a commit SHA, with the release it is as a comment.
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Get version from tag
         id: get_version
         run: |
           # Remove 'v' prefix from tag (v1.0.0 -> 1.0.0)
-          VERSION=${GITHUB_REF#refs/tags/v}
-          echo "version=${VERSION}" >> $GITHUB_OUTPUT
+          VERSION="${GITHUB_REF#refs/tags/v}"
+
+          if ! [[ "${VERSION}" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::The tag must be vX.Y.Z, with numbers only."
+            exit 1
+          fi
+
+          echo "version=${VERSION}" >> "${GITHUB_OUTPUT}"
           echo "Plugin version: ${VERSION}"
 
       - name: Verify version numbers agree
@@ -62,27 +71,18 @@ jobs:
         # Build the versioned zip once, then copy it to the generic
         # filename so both artifacts are guaranteed byte-identical
         # (same SHA256, just different filenames).
+        env:
+          TAG_VERSION: ${{ steps.get_version.outputs.version }}
         run: |
           cd build
-          zip -r fancy-product-page-${{ steps.get_version.outputs.version }}.zip fancy-product-page/
-          cp fancy-product-page-${{ steps.get_version.outputs.version }}.zip fancy-product-page.zip
+          zip -r "fancy-product-page-${TAG_VERSION}.zip" fancy-product-page/
+          cp "fancy-product-page-${TAG_VERSION}.zip" fancy-product-page.zip
           cd ..
 
-      - name: Upload versioned zip as artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: fancy-product-page-${{ steps.get_version.outputs.version }}
-          path: build/fancy-product-page-${{ steps.get_version.outputs.version }}.zip
-
-      - name: Upload generic zip as artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: fancy-product-page
-          path: build/fancy-product-page.zip
-
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
         with:
+          fail_on_unmatched_files: true
           files: |
             build/fancy-product-page-${{ steps.get_version.outputs.version }}.zip
             build/fancy-product-page.zip
@@ -98,5 +98,3 @@ jobs:
             See [CHANGELOG.md](https://github.com/${{ github.repository }}/blob/main/CHANGELOG.md) for full release notes.
           draft: false
           prerelease: false
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
