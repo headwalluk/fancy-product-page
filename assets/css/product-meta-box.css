@@ -28,5 +28,12 @@
 }
 
 .fancy-product-page-form-row select {
-  max-width: 100%;
+  width: 100%;
+  max-width: 40em;
+}
+
+/* SelectWoo sets a pixel width inline, measured as 0 while the meta box is collapsed. */
+.fancy-product-page-form-row .select2-container {
+  width: 100% !important;
+  max-width: 40em;
 }

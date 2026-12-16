@@ -55,12 +55,14 @@ foreach ( $fancy_product_page_candidate_posts as $fancy_product_page_candidate_p
 	);
 }
 
+// WooCommerce's product editor script turns a wc-enhanced-select into a searchable SelectWoo.
 echo get_select_list_html(
 	META_FANCY_PRODUCT_PAGE_ID,
 	_x( 'Fancy product page', 'meta box field label; the page that replaces this product page', 'fancy-product-page' ),
 	$fancy_product_page_all_pages,
 	(string) $fancy_product_page_current_id,
-	__( 'Choose the page or post to use for this product in the frontend.', 'fancy-product-page' )
+	__( 'Choose the page or post to use for this product in the frontend.', 'fancy-product-page' ),
+	'wc-enhanced-select'
 );
 
 echo '</p>';
